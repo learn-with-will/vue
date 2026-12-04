@@ -260,5 +260,13 @@
     "aliases": [],
     "definition": "A Pinia helper that extracts reactive refs for a store state and getters while skipping action functions.",
     "definedIn": "pinia-stores-in-practice"
+  },
+  {
+    "term": "shallow ref",
+    "aliases": [
+      "shallow refs"
+    ],
+    "definition": "A ref created with shallowRef() that only triggers updates when .value itself is reassigned, skipping deep Proxy wrapping.",
+    "definedIn": "shallow-and-raw-reactivity"
   }
 ]

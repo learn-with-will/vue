@@ -3330,5 +3330,235 @@
       "s4"
     ],
     "explanation": "Install Pinia on the app first, define the store, obtain the store instance in setup, and extract state via storeToRefs."
+  },
+  {
+    "id": "reactivity-internals-01",
+    "topic": "reactivity-internals",
+    "lesson": "reactivity-proxy-internals",
+    "type": "single-choice",
+    "prompt": "How does Vue 3 intercept property reads and writes on a reactive() object?",
+    "options": [
+      {
+        "id": "a",
+        "text": "By wrapping the object in a JavaScript Proxy with get and set traps"
+      },
+      {
+        "id": "b",
+        "text": "By polling the object every 16ms with setInterval"
+      },
+      {
+        "id": "c",
+        "text": "By serializing the object to JSON on every click"
+      },
+      {
+        "id": "d",
+        "text": "By comparing HTML strings in localStorage"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Vue 3 uses ES6 Proxy traps: get calls track() to subscribe active effects, and set calls trigger() on changes."
+  },
+  {
+    "id": "reactivity-internals-02",
+    "topic": "reactivity-internals",
+    "lesson": "reactivity-proxy-internals",
+    "type": "single-choice",
+    "prompt": "What is true when comparing const proxy = reactive(raw) with raw?",
+    "options": [
+      {
+        "id": "a",
+        "text": "proxy === raw is always true"
+      },
+      {
+        "id": "b",
+        "text": "Mutating raw directly triggers UI updates faster"
+      },
+      {
+        "id": "c",
+        "text": "proxy !== raw, and mutating raw directly bypasses Vue reactivity tracking"
+      },
+      {
+        "id": "d",
+        "text": "raw is deleted from memory by Vite"
+      }
+    ],
+    "answer": "c",
+    "explanation": "reactive(raw) returns a separate Proxy instance; mutations must go through the Proxy so set traps run."
+  },
+  {
+    "id": "reactivity-internals-03",
+    "topic": "reactivity-internals",
+    "lesson": "reactivity-proxy-internals",
+    "type": "single-choice",
+    "prompt": "What is Vapor Mode in Vue 3.6 (release candidate)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A deprecated Vue 2 migration flag"
+      },
+      {
+        "id": "b",
+        "text": "An upcoming opt-in compilation mode that skips the Virtual DOM for direct DOM operations"
+      },
+      {
+        "id": "c",
+        "text": "A replacement for Vue Router history modes"
+      },
+      {
+        "id": "d",
+        "text": "A required default for all Vue 3.5 components"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Vapor Mode is an opt-in compilation strategy introduced in Vue 3.6 RC; standard Virtual DOM remains the stable baseline."
+  },
+  {
+    "id": "reactivity-internals-04",
+    "topic": "reactivity-internals",
+    "lesson": "shallow-and-raw-reactivity",
+    "type": "single-choice",
+    "prompt": "When does a shallowRef(rows) trigger template updates automatically?",
+    "options": [
+      {
+        "id": "a",
+        "text": "When rows.value.push(item) runs"
+      },
+      {
+        "id": "b",
+        "text": "When rows.value[0].price = 5 runs"
+      },
+      {
+        "id": "c",
+        "text": "Only when rows.value itself is reassigned (or triggerRef(rows) is called)"
+      },
+      {
+        "id": "d",
+        "text": "Never; shallowRef is read-only"
+      }
+    ],
+    "answer": "c",
+    "explanation": "shallowRef skips deep Proxy wrapping and only notifies subscribers when .value is replaced or triggerRef() is called."
+  },
+  {
+    "id": "reactivity-internals-05",
+    "topic": "reactivity-internals",
+    "lesson": "shallow-and-raw-reactivity",
+    "type": "fill-blank",
+    "prompt": "Call ____(thirdPartyChart) before storing a Chart.js or map instance inside reactive state so Vue never wraps it in a Proxy.",
+    "answer": [
+      "markRaw"
+    ],
+    "explanation": "markRaw() tags an object so Vue skips Proxy conversion even when nested inside reactive() or ref()."
+  },
+  {
+    "id": "reactivity-internals-06",
+    "topic": "reactivity-internals",
+    "lesson": "shallow-and-raw-reactivity",
+    "type": "match-pair",
+    "prompt": "Match each shallow or raw utility with its behavior.",
+    "pairs": [
+      {
+        "left": "shallowRef",
+        "right": "Tracks only .value reassignment"
+      },
+      {
+        "left": "triggerRef",
+        "right": "Manually notifies subscribers after mutating a shallowRef value"
+      },
+      {
+        "left": "toRaw",
+        "right": "Returns the underlying non-reactive target of a Proxy"
+      },
+      {
+        "left": "markRaw",
+        "right": "Permanently prevents an object from becoming a reactive Proxy"
+      }
+    ],
+    "explanation": "These four APIs let you avoid deep Proxy overhead and work safely with external instances."
+  },
+  {
+    "id": "reactivity-internals-07",
+    "topic": "reactivity-internals",
+    "lesson": "custom-ref-guide",
+    "type": "single-choice",
+    "prompt": "Inside customRef((track, trigger) => ({ get, set })), what happens if you forget to call track() inside get()?",
+    "options": [
+      {
+        "id": "a",
+        "text": "trigger() automatically calls track() for you"
+      },
+      {
+        "id": "b",
+        "text": "Vue throws a compile-time Vite error"
+      },
+      {
+        "id": "c",
+        "text": "set() becomes synchronous"
+      },
+      {
+        "id": "d",
+        "text": "Vue never records subscribers for the custom ref, so trigger() updates nothing"
+      }
+    ],
+    "answer": "d",
+    "explanation": "track() registers the active effect during get(); without it, trigger() has no dependent templates or watchers to re-run."
+  },
+  {
+    "id": "reactivity-internals-08",
+    "topic": "reactivity-internals",
+    "lesson": "custom-ref-guide",
+    "type": "multiple-choice",
+    "prompt": "Which statements about customRef() are true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A customRef() return value works directly with v-model and watch() like any Ref"
+      },
+      {
+        "id": "b",
+        "text": "Debouncing user input inside set() requires clearing the previous timeout before scheduling a new one"
+      },
+      {
+        "id": "c",
+        "text": "customRef() receives track and trigger callbacks to control dependency subscription and notifications"
+      },
+      {
+        "id": "d",
+        "text": "customRef() can only wrap boolean values"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "customRef() returns a generic Ref<T> compatible with v-model and watch, letting you control track() and trigger() for any type."
+  },
+  {
+    "id": "reactivity-internals-09",
+    "topic": "reactivity-internals",
+    "lesson": "shallow-and-raw-reactivity",
+    "type": "single-choice",
+    "prompt": "Why should you avoid mutating the object returned by toRaw(state) directly to update UI?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Mutating the raw object bypasses the Proxy set trap, leaving the DOM out of sync"
+      },
+      {
+        "id": "b",
+        "text": "toRaw() returns a frozen Object.freeze copy"
+      },
+      {
+        "id": "c",
+        "text": "toRaw() deletes properties automatically"
+      },
+      {
+        "id": "d",
+        "text": "toRaw() converts the object into a string"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Direct writes on the raw target skip Proxy traps, so Vue never schedules a component re-render."
   }
 ]
