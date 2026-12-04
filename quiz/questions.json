@@ -1415,5 +1415,262 @@
     ],
     "answer": "c",
     "explanation": "Automatic dependency tracking pauses at the first await, so read required reactive values synchronously beforehand."
+  },
+  {
+    "id": "components-and-props-01",
+    "topic": "components-and-props",
+    "lesson": "component-basics",
+    "type": "single-choice",
+    "prompt": "Why should Vue component names use multi-word PascalCase like DrinkCard.vue instead of Card.vue?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vite fails to compile one-word filenames"
+      },
+      {
+        "id": "b",
+        "text": "Multi-word names avoid conflicting with existing or future standard HTML elements"
+      },
+      {
+        "id": "c",
+        "text": "One-word components cannot use ref() or computed()"
+      },
+      {
+        "id": "d",
+        "text": "PascalCase disables scoped CSS automatically"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Multi-word PascalCase component names prevent collisions with native HTML tags and visually stand out in SFC templates."
+  },
+  {
+    "id": "components-and-props-02",
+    "topic": "components-and-props",
+    "lesson": "component-basics",
+    "type": "single-choice",
+    "prompt": "In script setup, how do you make an imported child component available in the template?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Import the .vue file at the top of script setup; no components option is needed"
+      },
+      {
+        "id": "b",
+        "text": "Return it from a setup() function"
+      },
+      {
+        "id": "c",
+        "text": "Call defineComponent() around the template"
+      },
+      {
+        "id": "d",
+        "text": "Register it inside index.html"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Any component imported at the top level of script setup is automatically usable in that SFC template."
+  },
+  {
+    "id": "components-and-props-03",
+    "topic": "components-and-props",
+    "lesson": "component-props",
+    "type": "single-choice",
+    "prompt": "How do you pass a numeric value 3 into a price prop from a parent template?",
+    "options": [
+      {
+        "id": "a",
+        "text": "price=\"3\""
+      },
+      {
+        "id": "b",
+        "text": "price={{ 3 }}"
+      },
+      {
+        "id": "c",
+        "text": ":price=\"3\""
+      },
+      {
+        "id": "d",
+        "text": "prop-price=\"3\""
+      }
+    ],
+    "answer": "c",
+    "explanation": "Even literal numbers and booleans need v-bind (:) so Vue evaluates them as JavaScript rather than strings."
+  },
+  {
+    "id": "components-and-props-04",
+    "topic": "components-and-props",
+    "lesson": "component-props",
+    "type": "fill-blank",
+    "prompt": "In Vue 3.5+, destructuring const { badge = \"House Pick\" } = ____<{ badge?: string }>() preserves reactivity and sets a default.",
+    "answer": [
+      "defineProps"
+    ],
+    "explanation": "Reactive props destructure in Vue 3.5+ compiles destructured bindings from defineProps into reactive prop accesses."
+  },
+  {
+    "id": "components-and-props-05",
+    "topic": "components-and-props",
+    "lesson": "component-props",
+    "type": "single-choice",
+    "prompt": "When watching a destructured prop such as price in Vue 3.5+, how should you pass it to watch()?",
+    "options": [
+      {
+        "id": "a",
+        "text": "watch(price, cb)"
+      },
+      {
+        "id": "b",
+        "text": "watch(price.value, cb)"
+      },
+      {
+        "id": "c",
+        "text": "watch(\"price\", cb)"
+      },
+      {
+        "id": "d",
+        "text": "watch(() => price, cb)"
+      }
+    ],
+    "answer": "d",
+    "explanation": "Because destructured props compile to props.price, wrap the prop in a getter function () => price when passing it to watch()."
+  },
+  {
+    "id": "components-and-props-06",
+    "topic": "components-and-props",
+    "lesson": "data-flow-and-attrs",
+    "type": "single-choice",
+    "prompt": "Why should a child component never mutate a prop passed from its parent?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vue enforces one-way data flow so state changes stay predictable and owned by the parent"
+      },
+      {
+        "id": "b",
+        "text": "Mutating a prop deletes all scoped styles on the parent"
+      },
+      {
+        "id": "c",
+        "text": "Props are stored inside localStorage automatically"
+      },
+      {
+        "id": "d",
+        "text": "Templates cannot render prop values after mount"
+      }
+    ],
+    "answer": "a",
+    "explanation": "One-way data flow keeps parent state as the single source of truth; children request updates via events or models."
+  },
+  {
+    "id": "components-and-props-07",
+    "topic": "components-and-props",
+    "lesson": "data-flow-and-attrs",
+    "type": "multiple-choice",
+    "prompt": "Which statements about fallthrough attributes in Vue 3 are true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Undeclared attributes like class and @click attach to a single root element by default"
+      },
+      {
+        "id": "b",
+        "text": "defineOptions({ inheritAttrs: false }) stops automatic attachment to the root element"
+      },
+      {
+        "id": "c",
+        "text": "v-bind=\"$attrs\" forwards fallthrough attributes onto a chosen inner element"
+      },
+      {
+        "id": "d",
+        "text": "Multi-root components pick the first root element automatically without $attrs"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Single-root components inherit attrs automatically unless inheritAttrs: false is set; multi-root templates must bind $attrs explicitly."
+  },
+  {
+    "id": "components-and-props-08",
+    "topic": "components-and-props",
+    "lesson": "data-flow-and-attrs",
+    "type": "single-choice",
+    "prompt": "What happens if you place v-bind=\"$attrs\" on an inner button without setting inheritAttrs: false?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vue throws a syntax error during vite build"
+      },
+      {
+        "id": "b",
+        "text": "Fallthrough attributes attach to both the outer root element and the inner button"
+      },
+      {
+        "id": "c",
+        "text": "The inner button ignores all attributes"
+      },
+      {
+        "id": "d",
+        "text": "The parent props become writable"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Without inheritAttrs: false, Vue still applies fallthrough attributes to the root element in addition to your explicit v-bind=\"$attrs\"."
+  },
+  {
+    "id": "components-and-props-09",
+    "topic": "components-and-props",
+    "lesson": "project-cafe-cart",
+    "type": "single-choice",
+    "prompt": "In the Corner Café interactive cart project, why does clicking a card title NOT add a drink to the cart?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because DrinkTile disabled pointer events on the entire page"
+      },
+      {
+        "id": "b",
+        "text": "Because DrinkTile uses v-show on the title"
+      },
+      {
+        "id": "c",
+        "text": "Because defineOptions({ inheritAttrs: false }) and v-bind=\"$attrs\" forward @click only to the button"
+      },
+      {
+        "id": "d",
+        "text": "Because props cannot pass click handlers"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Disabling root attribute inheritance and binding $attrs onto the button ensures only clicking Add to cart triggers @click."
+  },
+  {
+    "id": "components-and-props-10",
+    "topic": "components-and-props",
+    "lesson": "project-cafe-cart",
+    "type": "match-pair",
+    "prompt": "Match each Corner Café Cart piece with its responsibility.",
+    "pairs": [
+      {
+        "left": "DrinkTile props",
+        "right": "Receives drink name, price, and default badge from App.vue"
+      },
+      {
+        "left": "v-bind=\"$attrs\"",
+        "right": "Forwards the parent @click listener onto the Add button"
+      },
+      {
+        "left": "cart ref array",
+        "right": "Tracks selected drinks and quantities in App.vue"
+      },
+      {
+        "left": "total computed",
+        "right": "Sums price times quantity automatically for display"
+      }
+    ],
+    "explanation": "DrinkTile stays presentational via props and $attrs, while App.vue owns the cart state and derived total."
   }
 ]

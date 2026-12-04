@@ -146,5 +146,35 @@
     ],
     "definition": "A reactive observer created with watch() or watchEffect() that runs a side effect when tracked state changes.",
     "definedIn": "watchers-watch"
+  },
+  {
+    "term": "component",
+    "aliases": [
+      "components"
+    ],
+    "definition": "A reusable, self-contained UI unit defined in its own .vue file with independent state and markup.",
+    "definedIn": "what-is-vue"
+  },
+  {
+    "term": "prop",
+    "aliases": [
+      "props"
+    ],
+    "definition": "A custom attribute registered on a component with defineProps() to receive data from its parent.",
+    "definedIn": "component-props"
+  },
+  {
+    "term": "one-way data flow",
+    "aliases": [],
+    "definition": "A rule where parent prop updates flow down to children while children never mutate props directly.",
+    "definedIn": "data-flow-and-attrs"
+  },
+  {
+    "term": "fallthrough attribute",
+    "aliases": [
+      "fallthrough attributes"
+    ],
+    "definition": "An attribute or listener passed to a component without being declared in defineProps or defineEmits.",
+    "definedIn": "data-flow-and-attrs"
   }
 ]
