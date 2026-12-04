@@ -1902,5 +1902,236 @@
       }
     ],
     "explanation": "Props, emits, and defineModel cover downward, upward, and two-way component communication."
+  },
+  {
+    "id": "slots-guide-01",
+    "topic": "slots-guide",
+    "lesson": "slots-basics",
+    "type": "single-choice",
+    "prompt": "When does fallback content placed inside <slot>Default text</slot> render?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Always above the parent slot content"
+      },
+      {
+        "id": "b",
+        "text": "Only when the parent does not provide content for that slot"
+      },
+      {
+        "id": "c",
+        "text": "Only when an error occurs inside script setup"
+      },
+      {
+        "id": "d",
+        "text": "Only in production Vite builds"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Slot fallback content appears only when the parent omits that slot."
+  },
+  {
+    "id": "slots-guide-02",
+    "topic": "slots-guide",
+    "lesson": "slots-basics",
+    "type": "fill-blank",
+    "prompt": "To pass markup into <slot name=\"header\" /> from a parent component, wrap it in <template ____>.",
+    "answer": [
+      "#header",
+      "v-slot:header"
+    ],
+    "explanation": "Named slots are targeted in the parent using <template #header> (shorthand for v-slot:header)."
+  },
+  {
+    "id": "slots-guide-03",
+    "topic": "slots-guide",
+    "lesson": "slots-basics",
+    "type": "single-choice",
+    "prompt": "Which variable scope can expressions inside <CafeCard>{{ title }}</CafeCard> access?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only CafeCard internal variables"
+      },
+      {
+        "id": "b",
+        "text": "Both CafeCard and parent variables merged automatically"
+      },
+      {
+        "id": "c",
+        "text": "The parent component scope where <CafeCard> is written"
+      },
+      {
+        "id": "d",
+        "text": "Only global window properties"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Parent slot templates compile in the parent component scope, not the child component scope."
+  },
+  {
+    "id": "slots-guide-04",
+    "topic": "slots-guide",
+    "lesson": "slots-basics",
+    "type": "single-choice",
+    "prompt": "How can a layout component skip rendering an empty header wrapper when the parent did not pass #header?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Wrap the header element with v-if=\"$slots.header\""
+      },
+      {
+        "id": "b",
+        "text": "Check v-if=\"defineSlots.header\""
+      },
+      {
+        "id": "c",
+        "text": "Use v-show=\"props.header\""
+      },
+      {
+        "id": "d",
+        "text": "Slots always force wrapper tags to stay visible"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Checking $slots.header lets the child conditionally omit wrapper markup when no header slot content was passed."
+  },
+  {
+    "id": "slots-guide-05",
+    "topic": "slots-guide",
+    "lesson": "scoped-slots-guide",
+    "type": "single-choice",
+    "prompt": "Why would you use a scoped slot instead of a regular slot?",
+    "options": [
+      {
+        "id": "a",
+        "text": "To bypass TypeScript checking on templates"
+      },
+      {
+        "id": "b",
+        "text": "To isolate CSS rules inside a child component"
+      },
+      {
+        "id": "c",
+        "text": "To replace defineProps completely"
+      },
+      {
+        "id": "d",
+        "text": "To let the parent format markup using loop or state values owned by the child"
+      }
+    ],
+    "answer": "d",
+    "explanation": "Scoped slots pass child data onto <slot :drink=\"drink\"> so the parent template can render custom markup for each item."
+  },
+  {
+    "id": "slots-guide-06",
+    "topic": "slots-guide",
+    "lesson": "scoped-slots-guide",
+    "type": "single-choice",
+    "prompt": "In <slot name=\"item\" :drink=\"drink\" :index=\"index\" />, which keys arrive in the parent #item slot props object?",
+    "options": [
+      {
+        "id": "a",
+        "text": "name, drink, and index"
+      },
+      {
+        "id": "b",
+        "text": "drink and index only (name is reserved to identify the slot)"
+      },
+      {
+        "id": "c",
+        "text": "name only"
+      },
+      {
+        "id": "d",
+        "text": "All props of the child component automatically"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Vue reserves name to select the named slot outlet and passes all other bound attributes as slot props."
+  },
+  {
+    "id": "slots-guide-07",
+    "topic": "slots-guide",
+    "lesson": "scoped-slots-guide",
+    "type": "multiple-choice",
+    "prompt": "Which statements about defineSlots() in Vue 3.3+ are true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It is a compile-time macro that requires no import"
+      },
+      {
+        "id": "b",
+        "text": "It provides TypeScript checking and autocomplete for slot prop types"
+      },
+      {
+        "id": "c",
+        "text": "It documents expected named and default slots on the component"
+      },
+      {
+        "id": "d",
+        "text": "It renders slot fallback content automatically at runtime"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "defineSlots() is a type-only compiler macro for documenting and type-checking slots without emitting runtime fallback UI."
+  },
+  {
+    "id": "slots-guide-08",
+    "topic": "slots-guide",
+    "lesson": "scoped-slots-guide",
+    "type": "single-choice",
+    "prompt": "When is writing v-slot=\"{ drink }\" directly on a component tag (<DrinkFilter v-slot=\"{ drink }\">) valid?",
+    "options": [
+      {
+        "id": "a",
+        "text": "When the component only uses a default slot and no named <template> slots are inside it"
+      },
+      {
+        "id": "b",
+        "text": "Whenever you also pass <template #header> inside the same component"
+      },
+      {
+        "id": "c",
+        "text": "Only when using Options API"
+      },
+      {
+        "id": "d",
+        "text": "Never; v-slot is only valid on template tags"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Component-level v-slot shorthand works cleanly for single default slots, but named slots require explicit <template> tags."
+  },
+  {
+    "id": "slots-guide-09",
+    "topic": "slots-guide",
+    "lesson": "slots-basics",
+    "type": "match-pair",
+    "prompt": "Match each slot pattern with its syntax.",
+    "pairs": [
+      {
+        "left": "Unnamed main outlet",
+        "right": "<slot />"
+      },
+      {
+        "left": "Named outlet in child",
+        "right": "<slot name=\"footer\" />"
+      },
+      {
+        "left": "Named target in parent",
+        "right": "<template #footer>"
+      },
+      {
+        "left": "Scoped target in parent",
+        "right": "<template #item=\"{ drink }\">"
+      }
+    ],
+    "explanation": "Slots connect child <slot> outlets to parent <template #name> blocks."
   }
 ]

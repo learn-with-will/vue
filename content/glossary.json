@@ -184,5 +184,21 @@
     ],
     "definition": "A named notification declared by a child component with defineEmits() and listened to by its parent via @event-name.",
     "definedIn": "component-emits"
+  },
+  {
+    "term": "slot",
+    "aliases": [
+      "slots"
+    ],
+    "definition": "A <slot> placeholder inside a child component template where parent-provided markup is injected.",
+    "definedIn": "slots-basics"
+  },
+  {
+    "term": "scoped slot",
+    "aliases": [
+      "scoped slots"
+    ],
+    "definition": "A slot where the child passes attributes onto <slot :prop=\"value\"> so the parent can destructure them via #name=\"{ prop }\".",
+    "definedIn": "scoped-slots-guide"
   }
 ]
