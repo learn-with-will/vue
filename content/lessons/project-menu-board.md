@@ -114,4 +114,4 @@ const visibleMenu = computed(() =>
 - `v-if` / `v-else` swaps cleanly between the empty state and the `<ul>` list.
 - Stable `:key="item.id"` values preserve identity as items filter in and out.
 
-**You have finished chapter 4.** Next, chapter 5 covers DOM event modifiers and two-way form bindings with `v-model`.
+**You have finished chapter 4.** Next, chapter 5 covers DOM events and two-way form bindings with `v-model`.

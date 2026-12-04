@@ -1184,5 +1184,236 @@
     ],
     "answer": "d",
     "explanation": "If parseFloat returns NaN, Vue leaves the original string intact instead of overwriting it with NaN."
+  },
+  {
+    "id": "lifecycle-and-watchers-01",
+    "topic": "lifecycle-and-watchers",
+    "lesson": "component-lifecycle",
+    "type": "single-choice",
+    "prompt": "When does Vue call an onMounted() callback inside script setup?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Before script setup starts executing"
+      },
+      {
+        "id": "b",
+        "text": "After the component template has been rendered and inserted into the DOM"
+      },
+      {
+        "id": "c",
+        "text": "Only when the user clicks a button"
+      },
+      {
+        "id": "d",
+        "text": "After the component is removed from the page"
+      }
+    ],
+    "answer": "b",
+    "explanation": "onMounted runs once the component DOM nodes have been created and inserted into the document."
+  },
+  {
+    "id": "lifecycle-and-watchers-02",
+    "topic": "lifecycle-and-watchers",
+    "lesson": "component-lifecycle",
+    "type": "single-choice",
+    "prompt": "Why should timers created in onMounted() be cleared inside onUnmounted()?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because setInterval blocks TypeScript compilation"
+      },
+      {
+        "id": "b",
+        "text": "Because onMounted runs again on every state change"
+      },
+      {
+        "id": "c",
+        "text": "To stop orphan intervals from running and leaking memory after the component is destroyed"
+      },
+      {
+        "id": "d",
+        "text": "Because Vue pauses all browser timers automatically on unmount"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Cleaning up intervals and global listeners inside onUnmounted prevents background leaks when v-if removes the component."
+  },
+  {
+    "id": "lifecycle-and-watchers-03",
+    "topic": "lifecycle-and-watchers",
+    "lesson": "component-lifecycle",
+    "type": "single-choice",
+    "prompt": "Why must lifecycle hooks be called synchronously at the top level of script setup?",
+    "options": [
+      {
+        "id": "a",
+        "text": "So Vue knows which active component instance owns the hook"
+      },
+      {
+        "id": "b",
+        "text": "Because JavaScript forbids async functions in .vue files"
+      },
+      {
+        "id": "c",
+        "text": "Because Vite removes hooks nested inside blocks"
+      },
+      {
+        "id": "d",
+        "text": "So computed() runs before ref()"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Calling onMounted after an await loses the current active component context that Vue tracks synchronously."
+  },
+  {
+    "id": "lifecycle-and-watchers-04",
+    "topic": "lifecycle-and-watchers",
+    "lesson": "watchers-watch",
+    "type": "single-choice",
+    "prompt": "Given const filter = reactive({ size: \"M\" }), how do you watch only filter.size with watch()?",
+    "options": [
+      {
+        "id": "a",
+        "text": "watch(filter.size, cb)"
+      },
+      {
+        "id": "b",
+        "text": "watch(\"filter.size\", cb)"
+      },
+      {
+        "id": "c",
+        "text": "watch(reactive(filter.size), cb)"
+      },
+      {
+        "id": "d",
+        "text": "watch(() => filter.size, cb)"
+      }
+    ],
+    "answer": "d",
+    "explanation": "Passing a getter function () => filter.size lets watch() track just that property instead of receiving a plain string."
+  },
+  {
+    "id": "lifecycle-and-watchers-05",
+    "topic": "lifecycle-and-watchers",
+    "lesson": "watchers-watch",
+    "type": "multiple-choice",
+    "prompt": "Which statements about watch() options in Vue 3 are true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "immediate: true runs the callback once right away during setup"
+      },
+      {
+        "id": "b",
+        "text": "once: true stops the watcher after its first triggered change"
+      },
+      {
+        "id": "c",
+        "text": "deep: true lets a watched ref detect nested property mutations"
+      },
+      {
+        "id": "d",
+        "text": "watch() runs immediately by default without any options"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "watch() is lazy by default; immediate, deep, and once customize initial execution, nested tracking, and single-fire behavior."
+  },
+  {
+    "id": "lifecycle-and-watchers-06",
+    "topic": "lifecycle-and-watchers",
+    "lesson": "watchers-watch",
+    "type": "single-choice",
+    "prompt": "When should you pick computed() instead of watch()?",
+    "options": [
+      {
+        "id": "a",
+        "text": "When deriving a cached display value purely from other reactive state"
+      },
+      {
+        "id": "b",
+        "text": "When sending an HTTP POST request on button toggle"
+      },
+      {
+        "id": "c",
+        "text": "When saving the cart to localStorage"
+      },
+      {
+        "id": "d",
+        "text": "When starting an AbortController request"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Use computed() for pure derived values and watch() for asynchronous or external side effects."
+  },
+  {
+    "id": "lifecycle-and-watchers-07",
+    "topic": "lifecycle-and-watchers",
+    "lesson": "watchers-effect-and-timing",
+    "type": "fill-blank",
+    "prompt": "In Vue 3.5+, call ____ inside watchEffect() or watch() to register an AbortController or timer cleanup function.",
+    "answer": [
+      "onWatcherCleanup"
+    ],
+    "explanation": "onWatcherCleanup() runs automatically before the next watcher execution or when the component unmounts."
+  },
+  {
+    "id": "lifecycle-and-watchers-08",
+    "topic": "lifecycle-and-watchers",
+    "lesson": "watchers-effect-and-timing",
+    "type": "single-choice",
+    "prompt": "Which flush option makes a watcher run after Vue has updated the DOM?",
+    "options": [
+      {
+        "id": "a",
+        "text": "flush: \"pre\""
+      },
+      {
+        "id": "b",
+        "text": "flush: \"post\""
+      },
+      {
+        "id": "c",
+        "text": "flush: \"lazy\""
+      },
+      {
+        "id": "d",
+        "text": "flush: \"dom\""
+      }
+    ],
+    "answer": "b",
+    "explanation": "Default watchers use flush: \"pre\" before DOM updates; flush: \"post\" runs after Vue patches the DOM."
+  },
+  {
+    "id": "lifecycle-and-watchers-09",
+    "topic": "lifecycle-and-watchers",
+    "lesson": "watchers-effect-and-timing",
+    "type": "single-choice",
+    "prompt": "Why does watchEffect() miss reactive reads placed after an await statement?",
+    "options": [
+      {
+        "id": "a",
+        "text": "watchEffect() forbids async callbacks completely"
+      },
+      {
+        "id": "b",
+        "text": "await deletes reactive proxies from memory"
+      },
+      {
+        "id": "c",
+        "text": "Vue only collects dependencies read synchronously before the first await"
+      },
+      {
+        "id": "d",
+        "text": "Callbacks after await automatically become computed properties"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Automatic dependency tracking pauses at the first await, so read required reactive values synchronously beforehand."
   }
 ]

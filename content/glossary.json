@@ -130,5 +130,21 @@
     "aliases": [],
     "definition": "Keeping a UI control and a reactive variable synchronized in both directions automatically.",
     "definedIn": "form-v-model"
+  },
+  {
+    "term": "lifecycle hook",
+    "aliases": [
+      "lifecycle hooks"
+    ],
+    "definition": "A function registered in script setup that Vue invokes automatically at a specific stage of a component life.",
+    "definedIn": "component-lifecycle"
+  },
+  {
+    "term": "watcher",
+    "aliases": [
+      "watchers"
+    ],
+    "definition": "A reactive observer created with watch() or watchEffect() that runs a side effect when tracked state changes.",
+    "definedIn": "watchers-watch"
   }
 ]
