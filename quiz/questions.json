@@ -3067,5 +3067,268 @@
       }
     ],
     "explanation": "Vue Router pairs declarative template components with route metadata and programmatic navigation methods."
+  },
+  {
+    "id": "pinia-state-01",
+    "topic": "pinia-state",
+    "lesson": "pinia-basics",
+    "type": "single-choice",
+    "prompt": "In a Pinia setup store, what do ref(), computed(), and regular functions represent?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Directives, slots, and plugins"
+      },
+      {
+        "id": "b",
+        "text": "State, getters, and actions"
+      },
+      {
+        "id": "c",
+        "text": "Routes, guards, and history modes"
+      },
+      {
+        "id": "d",
+        "text": "Props, emits, and fallthrough attributes"
+      }
+    ],
+    "answer": "b",
+    "explanation": "In a setup store function, ref() declares state, computed() defines getters, and functions serve as actions."
+  },
+  {
+    "id": "pinia-state-02",
+    "topic": "pinia-state",
+    "lesson": "pinia-basics",
+    "type": "single-choice",
+    "prompt": "Why did Pinia replace Vuex as Vue official state management library?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vuex could not store arrays"
+      },
+      {
+        "id": "b",
+        "text": "Pinia drops mutation boilerplate, offers flat modular stores, and gives automatic TypeScript inference"
+      },
+      {
+        "id": "c",
+        "text": "Pinia stores every state variable in cookies automatically"
+      },
+      {
+        "id": "d",
+        "text": "Vuex only worked with Vite 8"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Pinia eliminates separate mutations, supports setup syntax, and infers TypeScript types naturally without wrappers."
+  },
+  {
+    "id": "pinia-state-03",
+    "topic": "pinia-state",
+    "lesson": "pinia-basics",
+    "type": "single-choice",
+    "prompt": "What happens if you create a ref inside a Pinia setup store without including it in the return object?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Pinia exports it under an automatic global name"
+      },
+      {
+        "id": "b",
+        "text": "TypeScript deletes the store"
+      },
+      {
+        "id": "c",
+        "text": "It stays private and cannot be tracked or inspected by Pinia DevTools"
+      },
+      {
+        "id": "d",
+        "text": "It automatically mounts into index.html"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Always return every state ref from a setup store so components, DevTools, and SSR hydration can track it."
+  },
+  {
+    "id": "pinia-state-04",
+    "topic": "pinia-state",
+    "lesson": "pinia-stores-in-practice",
+    "type": "fill-blank",
+    "prompt": "To destructure reactive state and getters from a Pinia store without losing reactivity, wrap the store in ____(store).",
+    "answer": [
+      "storeToRefs"
+    ],
+    "explanation": "storeToRefs(store) creates reactive refs for state properties and getters while ignoring actions."
+  },
+  {
+    "id": "pinia-state-05",
+    "topic": "pinia-state",
+    "lesson": "pinia-stores-in-practice",
+    "type": "single-choice",
+    "prompt": "Which line correctly extracts itemCount (getter) and addDrink (action) from cartStore?",
+    "options": [
+      {
+        "id": "a",
+        "text": "const { itemCount, addDrink } = storeToRefs(cartStore)"
+      },
+      {
+        "id": "b",
+        "text": "const { itemCount } = storeToRefs(cartStore); const { addDrink } = cartStore"
+      },
+      {
+        "id": "c",
+        "text": "const { itemCount, addDrink } = cartStore"
+      },
+      {
+        "id": "d",
+        "text": "const { itemCount } = toValue(cartStore)"
+      }
+    ],
+    "answer": "b",
+    "explanation": "State and getters come from storeToRefs(cartStore), while actions are plain functions destructured directly from cartStore."
+  },
+  {
+    "id": "pinia-state-06",
+    "topic": "pinia-state",
+    "lesson": "pinia-stores-in-practice",
+    "type": "single-choice",
+    "prompt": "How do you reset state in a Pinia Setup Store?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Define your own clear or $reset action inside the setup store"
+      },
+      {
+        "id": "b",
+        "text": "Call cartStore.$reset() with no setup code needed"
+      },
+      {
+        "id": "c",
+        "text": "Reload index.html automatically"
+      },
+      {
+        "id": "d",
+        "text": "Pass reset: true to createPinia()"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Only Option Stores provide built-in $reset(); Setup Stores implement an explicit reset function."
+  },
+  {
+    "id": "pinia-state-07",
+    "topic": "pinia-state",
+    "lesson": "pinia-stores-in-practice",
+    "type": "multiple-choice",
+    "prompt": "Which statements about Pinia actions and $patch() are true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Actions in Pinia can be async and perform fetch requests directly"
+      },
+      {
+        "id": "b",
+        "text": "store.$patch() batches multiple state changes into a single update"
+      },
+      {
+        "id": "c",
+        "text": "storeToRefs() skips functions so actions are not wrapped in refs"
+      },
+      {
+        "id": "d",
+        "text": "Pinia requires separate synchronous mutations like Vuex"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Pinia actions support async/await directly, $patch groups updates, and storeToRefs ignores actions."
+  },
+  {
+    "id": "pinia-state-08",
+    "topic": "pinia-state",
+    "lesson": "project-cafe-storefront",
+    "type": "single-choice",
+    "prompt": "In the Corner Café storefront project, why does Cart (2) in App.vue update immediately when MenuView adds a drink?",
+    "options": [
+      {
+        "id": "a",
+        "text": "MenuView passes props upward through RouterView"
+      },
+      {
+        "id": "b",
+        "text": "App.vue reloads every 500ms"
+      },
+      {
+        "id": "c",
+        "text": "Both MenuView and App.vue share the same Pinia cart store via storeToRefs"
+      },
+      {
+        "id": "d",
+        "text": "RouterLink stores the cart inside the URL hash"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Pinia shares one reactive cart store instance across the persistent navbar and every route view."
+  },
+  {
+    "id": "pinia-state-09",
+    "topic": "pinia-state",
+    "lesson": "project-cafe-storefront",
+    "type": "single-choice",
+    "prompt": "After cartStore.clearCart() runs on CartView.vue, how does the app send the customer back to the menu?",
+    "options": [
+      {
+        "id": "a",
+        "text": "location.reload()"
+      },
+      {
+        "id": "b",
+        "text": "cartStore.$reset()"
+      },
+      {
+        "id": "c",
+        "text": "defineEmits(\"menu\")"
+      },
+      {
+        "id": "d",
+        "text": "router.push({ name: \"menu\" })"
+      }
+    ],
+    "answer": "d",
+    "explanation": "useRouter().push({ name: \"menu\" }) navigates programmatically back to the menu route without reloading the app."
+  },
+  {
+    "id": "pinia-state-10",
+    "topic": "pinia-state",
+    "lesson": "pinia-basics",
+    "type": "ordering",
+    "prompt": "Put the steps to install and consume a Pinia store in a Vue 3 app in order.",
+    "items": [
+      {
+        "id": "s1",
+        "text": "Register app.use(createPinia()) in main.ts before app.mount()"
+      },
+      {
+        "id": "s2",
+        "text": "Define useCartStore with defineStore(\"cart\", () => ...)"
+      },
+      {
+        "id": "s3",
+        "text": "Call const cart = useCartStore() inside a component script setup"
+      },
+      {
+        "id": "s4",
+        "text": "Extract reactive getters with storeToRefs(cart) and call actions directly"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "Install Pinia on the app first, define the store, obtain the store instance in setup, and extract state via storeToRefs."
   }
 ]

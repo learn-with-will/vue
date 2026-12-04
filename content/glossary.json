@@ -246,5 +246,19 @@
     ],
     "definition": "A hook registered on Vue Router that intercepts navigation to allow, cancel, or redirect it.",
     "definedIn": "guards-and-lazy-routes"
+  },
+  {
+    "term": "store",
+    "aliases": [
+      "stores"
+    ],
+    "definition": "A centralized reactive container created with Pinia defineStore() that holds shared state, getters, and actions.",
+    "definedIn": "pinia-basics"
+  },
+  {
+    "term": "storeToRefs",
+    "aliases": [],
+    "definition": "A Pinia helper that extracts reactive refs for a store state and getters while skipping action functions.",
+    "definedIn": "pinia-stores-in-practice"
   }
 ]
