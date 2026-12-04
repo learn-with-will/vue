@@ -1,1 +1,68 @@
-[]
+[
+  {
+    "term": "Vue",
+    "aliases": [],
+    "definition": "A progressive JavaScript framework for building web user interfaces with declarative templates and automatic state tracking.",
+    "definedIn": "what-is-vue"
+  },
+  {
+    "term": "declarative rendering",
+    "aliases": [],
+    "definition": "Describing what the screen should look like for a given piece of data, letting the framework handle DOM updates.",
+    "definedIn": "what-is-vue"
+  },
+  {
+    "term": "progressive framework",
+    "aliases": [],
+    "definition": "A framework designed to scale smoothly from enhancing one HTML widget to powering a complete web application.",
+    "definedIn": "what-is-vue"
+  },
+  {
+    "term": "Options API",
+    "aliases": [],
+    "definition": "The classic Vue style that organizes a component into fixed object properties like data, methods, and computed.",
+    "definedIn": "what-is-vue"
+  },
+  {
+    "term": "Composition API",
+    "aliases": [],
+    "definition": "The modern Vue style that imports functions like ref to group related component logic together.",
+    "definedIn": "what-is-vue"
+  },
+  {
+    "term": "Vite",
+    "aliases": [],
+    "definition": "A fast frontend build tool and development server created by Evan You that serves native ES modules in development.",
+    "definedIn": "create-vue-app"
+  },
+  {
+    "term": "application instance",
+    "aliases": [],
+    "definition": "The root object returned by createApp() where you register app-wide plugins and mount the root component.",
+    "definedIn": "create-vue-app"
+  },
+  {
+    "term": "root component",
+    "aliases": [],
+    "definition": "The top-level component (App.vue) that serves as the parent for the rest of your UI tree.",
+    "definedIn": "create-vue-app"
+  },
+  {
+    "term": "single-file component",
+    "aliases": [
+      "single-file components",
+      "SFC",
+      "SFCs"
+    ],
+    "definition": "A .vue file that bundles script, template, and style blocks for one component.",
+    "definedIn": "single-file-components"
+  },
+  {
+    "term": "scoped CSS",
+    "aliases": [
+      "scoped styles"
+    ],
+    "definition": "Component styles transformed with a unique data-v-* attribute so they do not affect other components.",
+    "definedIn": "single-file-components"
+  }
+]

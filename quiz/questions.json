@@ -1,1 +1,233 @@
-[]
+[
+  {
+    "id": "getting-started-01",
+    "topic": "getting-started",
+    "lesson": "what-is-vue",
+    "type": "single-choice",
+    "prompt": "What does declarative rendering mean in Vue?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Writing manual document.querySelector calls after every click"
+      },
+      {
+        "id": "b",
+        "text": "Describing what the screen should show for your state and letting Vue update the DOM"
+      },
+      {
+        "id": "c",
+        "text": "Generating static HTML files on a backend server only"
+      },
+      {
+        "id": "d",
+        "text": "Replacing CSS stylesheets with inline JavaScript objects"
+      }
+    ],
+    "answer": "b",
+    "explanation": "With declarative rendering, your template describes the UI from state and Vue updates only the affected DOM nodes when state changes."
+  },
+  {
+    "id": "getting-started-02",
+    "topic": "getting-started",
+    "lesson": "what-is-vue",
+    "type": "single-choice",
+    "prompt": "Why is Vue called a progressive framework?",
+    "options": [
+      {
+        "id": "a",
+        "text": "You can adopt it incrementally from a plain script tag up to a full single-page app"
+      },
+      {
+        "id": "b",
+        "text": "It only runs inside progressive web apps with service workers"
+      },
+      {
+        "id": "c",
+        "text": "Every project must start with Vue Router and Pinia installed"
+      },
+      {
+        "id": "d",
+        "text": "It removes JavaScript completely in production builds"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Vue scales smoothly from enhancing one HTML section via a script tag to powering a full Vite, Router, and Pinia application."
+  },
+  {
+    "id": "getting-started-03",
+    "topic": "getting-started",
+    "lesson": "what-is-vue",
+    "type": "single-choice",
+    "prompt": "Which statement accurately describes Options API and Composition API in Vue 3?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Options API was removed in Vue 3.5"
+      },
+      {
+        "id": "b",
+        "text": "Composition API only works without TypeScript"
+      },
+      {
+        "id": "c",
+        "text": "Both are supported, and Composition API with script setup is the modern default"
+      },
+      {
+        "id": "d",
+        "text": "script setup requires writing this before every reactive variable"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Both Options API and Composition API remain fully supported in Vue 3, while script setup is the recommended default for new apps."
+  },
+  {
+    "id": "getting-started-04",
+    "topic": "getting-started",
+    "lesson": "create-vue-app",
+    "type": "ordering",
+    "prompt": "Put the commands to scaffold and run a new Corner Café Vue project in order.",
+    "items": [
+      {
+        "id": "s1",
+        "text": "npm create vue@latest corner-cafe"
+      },
+      {
+        "id": "s2",
+        "text": "cd corner-cafe"
+      },
+      {
+        "id": "s3",
+        "text": "npm install"
+      },
+      {
+        "id": "s4",
+        "text": "npm run dev"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "First scaffold the project folder, enter it, install dependencies, and then start the Vite development server."
+  },
+  {
+    "id": "getting-started-05",
+    "topic": "getting-started",
+    "lesson": "create-vue-app",
+    "type": "fill-blank",
+    "prompt": "Complete the entry script call to attach a Vue app to index.html: createApp(App).____('#app')",
+    "answer": [
+      "mount"
+    ],
+    "explanation": "createApp(App) creates the application instance and .mount('#app') renders the root component inside the matching DOM element."
+  },
+  {
+    "id": "getting-started-06",
+    "topic": "getting-started",
+    "lesson": "create-vue-app",
+    "type": "single-choice",
+    "prompt": "When should you register app-wide plugins on an application instance in src/main.ts?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Inside index.html before the body tag"
+      },
+      {
+        "id": "b",
+        "text": "Inside style scoped in App.vue"
+      },
+      {
+        "id": "c",
+        "text": "After calling app.mount('#app')"
+      },
+      {
+        "id": "d",
+        "text": "Before calling app.mount('#app')"
+      }
+    ],
+    "answer": "d",
+    "explanation": "Calling app.use(...) before app.mount('#app') ensures plugins and global providers are active before the root component mounts."
+  },
+  {
+    "id": "getting-started-07",
+    "topic": "getting-started",
+    "lesson": "single-file-components",
+    "type": "match-pair",
+    "prompt": "Match each block of a .vue single-file component with its job.",
+    "pairs": [
+      {
+        "left": "script setup",
+        "right": "Holds TypeScript imports, state, and functions"
+      },
+      {
+        "left": "template",
+        "right": "Declares the HTML markup bound to component state"
+      },
+      {
+        "left": "style scoped",
+        "right": "Isolates CSS rules to the current component"
+      }
+    ],
+    "explanation": "An SFC groups logic in script setup, markup in template, and component-local CSS in style scoped."
+  },
+  {
+    "id": "getting-started-08",
+    "topic": "getting-started",
+    "lesson": "single-file-components",
+    "type": "multiple-choice",
+    "prompt": "Which statements about style scoped in a Vue SFC are true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vue adds a unique data-v-* attribute to elements in that component"
+      },
+      {
+        "id": "b",
+        "text": "CSS rules inside style scoped do not leak to unrelated components"
+      },
+      {
+        "id": "c",
+        "text": "A :deep() selector lets a scoped rule target child component elements"
+      },
+      {
+        "id": "d",
+        "text": "Adding scoped prevents TypeScript from checking the template"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Scoped CSS rewrites selectors with a unique data-v-* attribute to prevent leaks, and :deep() intentionally crosses into child markup."
+  },
+  {
+    "id": "getting-started-09",
+    "topic": "getting-started",
+    "lesson": "single-file-components",
+    "type": "single-choice",
+    "prompt": "Why does writing body { margin: 0 } inside style scoped fail to reset the page body?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vite deletes body selectors during production builds"
+      },
+      {
+        "id": "b",
+        "text": "Vue appends a component data-v-* attribute selector that the outer body element lacks"
+      },
+      {
+        "id": "c",
+        "text": "CSS margin properties are ignored inside .vue files"
+      },
+      {
+        "id": "d",
+        "text": "Scoped styles only apply to button elements"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Scoped styles rewrite selectors with [data-v-...], which does not match elements outside the component template such as body."
+  }
+]
