@@ -214,5 +214,13 @@
     ],
     "definition": "A unique Symbol typed with Vue InjectionKey<T> so provide() and inject() share exact TypeScript types safely.",
     "definedIn": "typed-provide-inject"
+  },
+  {
+    "term": "template ref",
+    "aliases": [
+      "template refs"
+    ],
+    "definition": "A reference obtained via the ref attribute pointing to a mounted DOM element or child component instance.",
+    "definedIn": "dom-template-refs"
   }
 ]

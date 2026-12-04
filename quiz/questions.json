@@ -2372,5 +2372,240 @@
       "s4"
     ],
     "explanation": "Define the InjectionKey first, provide the readonly ref and setter in the ancestor, inject it in the descendant, and call the setter."
+  },
+  {
+    "id": "template-refs-01",
+    "topic": "template-refs",
+    "lesson": "dom-template-refs",
+    "type": "single-choice",
+    "prompt": "What advantage does Vue 3.5 useTemplateRef(\"search-input\") offer over the older ref(null) pattern?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It automatically creates reactive props without defineProps"
+      },
+      {
+        "id": "b",
+        "text": "It lets you choose any script variable name independently of the template ref string"
+      },
+      {
+        "id": "c",
+        "text": "It populates the DOM element synchronously before mount"
+      },
+      {
+        "id": "d",
+        "text": "It disables null checking in TypeScript"
+      }
+    ],
+    "answer": "b",
+    "explanation": "useTemplateRef() maps a template ref key string to any variable name you choose in script setup."
+  },
+  {
+    "id": "template-refs-02",
+    "topic": "template-refs",
+    "lesson": "dom-template-refs",
+    "type": "single-choice",
+    "prompt": "What is the value of a template ref while top-level script setup code is running?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The real HTMLElement ready to focus"
+      },
+      {
+        "id": "b",
+        "text": "An empty array []"
+      },
+      {
+        "id": "c",
+        "text": "null, because the template DOM elements have not mounted yet"
+      },
+      {
+        "id": "d",
+        "text": "A Promise resolving on click"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Template refs remain null until Vue renders and mounts the template DOM nodes before onMounted()."
+  },
+  {
+    "id": "template-refs-03",
+    "topic": "template-refs",
+    "lesson": "dom-template-refs",
+    "type": "fill-blank",
+    "prompt": "In Vue 3.5+, call ____() to generate a unique, SSR-safe ID string for pairing label for and input id attributes.",
+    "answer": [
+      "useId"
+    ],
+    "explanation": "useId() produces stable unique IDs across multiple component instances and server/client renders."
+  },
+  {
+    "id": "template-refs-04",
+    "topic": "template-refs",
+    "lesson": "dom-template-refs",
+    "type": "single-choice",
+    "prompt": "When you bind ref=\"tab-buttons\" inside a v-for loop, what does useTemplateRef(\"tab-buttons\").value hold after mount?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only the first button element"
+      },
+      {
+        "id": "b",
+        "text": "Only the last button element"
+      },
+      {
+        "id": "c",
+        "text": "undefined unless defineExpose is called"
+      },
+      {
+        "id": "d",
+        "text": "An array of rendered button elements (whose order is not guaranteed to match source order)"
+      }
+    ],
+    "answer": "d",
+    "explanation": "Using ref inside v-for populates an array of elements; use a function :ref if you need deterministic keyed ordering."
+  },
+  {
+    "id": "template-refs-05",
+    "topic": "template-refs",
+    "lesson": "component-refs-and-next-tick",
+    "type": "single-choice",
+    "prompt": "Why does a parent template ref see undefined when accessing a child script setup function by default?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Components using script setup are private by default unless they opt in with defineExpose()"
+      },
+      {
+        "id": "b",
+        "text": "Child components never accept ref attributes"
+      },
+      {
+        "id": "c",
+        "text": "All methods are cleared after onMounted"
+      },
+      {
+        "id": "d",
+        "text": "Component refs only work with Options API"
+      }
+    ],
+    "answer": "a",
+    "explanation": "script setup encapsulates internal bindings; list intentionally public methods inside defineExpose({ ... })."
+  },
+  {
+    "id": "template-refs-06",
+    "topic": "template-refs",
+    "lesson": "component-refs-and-next-tick",
+    "type": "single-choice",
+    "prompt": "When should you await nextTick() inside a component method?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Before reading a computed() value"
+      },
+      {
+        "id": "b",
+        "text": "Right after mutating reactive state when you need to measure or focus the updated DOM"
+      },
+      {
+        "id": "c",
+        "text": "Inside every v-for expression"
+      },
+      {
+        "id": "d",
+        "text": "Instead of importing ref()"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Vue batches DOM patches asynchronously; await nextTick() waits until those DOM updates have landed."
+  },
+  {
+    "id": "template-refs-07",
+    "topic": "template-refs",
+    "lesson": "component-refs-and-next-tick",
+    "type": "multiple-choice",
+    "prompt": "Which statements about defineExpose() and nextTick() are true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "defineExpose is a compile-time macro and does not need to be imported"
+      },
+      {
+        "id": "b",
+        "text": "nextTick() must be imported from vue and returns a Promise"
+      },
+      {
+        "id": "c",
+        "text": "Refs exposed in defineExpose() auto-unwrap when read through a parent component ref"
+      },
+      {
+        "id": "d",
+        "text": "nextTick() is required before reading updated reactive state inside script setup"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "defineExpose is an unimported macro, nextTick() returns a Promise for DOM flush, and exposed refs unwrap on the component proxy; JS state itself updates immediately."
+  },
+  {
+    "id": "template-refs-08",
+    "topic": "template-refs",
+    "lesson": "component-refs-and-next-tick",
+    "type": "ordering",
+    "prompt": "Put the steps to append a drink and scroll its new DOM row into view in order.",
+    "items": [
+      {
+        "id": "s1",
+        "text": "Push the new drink into the reactive items array"
+      },
+      {
+        "id": "s2",
+        "text": "Call await nextTick() so Vue flushes the DOM update"
+      },
+      {
+        "id": "s3",
+        "text": "Read listEl.value.lastElementChild from the template ref"
+      },
+      {
+        "id": "s4",
+        "text": "Call scrollIntoView() on the newly rendered element"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "Mutate state first, await nextTick() so the new <li> mounts, then call scrollIntoView() on the DOM node."
+  },
+  {
+    "id": "template-refs-09",
+    "topic": "template-refs",
+    "lesson": "dom-template-refs",
+    "type": "match-pair",
+    "prompt": "Match each Vue template-ref helper with its job.",
+    "pairs": [
+      {
+        "left": "useTemplateRef",
+        "right": "Bind a DOM element or child component by ref key in Vue 3.5+"
+      },
+      {
+        "left": "useId",
+        "right": "Generate a unique SSR-safe ID for form labels and inputs"
+      },
+      {
+        "left": "defineExpose",
+        "right": "Make selected child script setup methods visible to a parent ref"
+      },
+      {
+        "left": "nextTick",
+        "right": "Wait until Vue finishes flushing queued DOM updates"
+      }
+    ],
+    "explanation": "These four APIs handle DOM refs, accessibility IDs, child exposure, and post-patch timing cleanly."
   }
 ]
