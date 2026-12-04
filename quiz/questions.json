@@ -3560,5 +3560,235 @@
     ],
     "answer": "a",
     "explanation": "Direct writes on the raw target skip Proxy traps, so Vue never schedules a component re-render."
+  },
+  {
+    "id": "builtin-components-01",
+    "topic": "builtin-components",
+    "lesson": "teleport-guide",
+    "type": "single-choice",
+    "prompt": "What does <Teleport to=\"body\"> do to a modal component in Vue 3?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Detaches props and events from the parent component"
+      },
+      {
+        "id": "b",
+        "text": "Moves the rendered DOM nodes into body while keeping logical props, emits, and inject intact"
+      },
+      {
+        "id": "c",
+        "text": "Deletes scoped CSS attributes from the modal"
+      },
+      {
+        "id": "d",
+        "text": "Caches the modal even when v-if is false"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Teleport relocates only the rendered DOM nodes so parent overflow clipping never breaks props, emits, or provide/inject."
+  },
+  {
+    "id": "builtin-components-02",
+    "topic": "builtin-components",
+    "lesson": "teleport-guide",
+    "type": "fill-blank",
+    "prompt": "In Vue 3.5+, add the ____ attribute to <Teleport to=\"#drawer-target\"> so it can target an element rendered later in the same update cycle.",
+    "answer": [
+      "defer"
+    ],
+    "explanation": "Teleport defer waits until the current render cycle finishes mounting before resolving the target selector."
+  },
+  {
+    "id": "builtin-components-03",
+    "topic": "builtin-components",
+    "lesson": "teleport-guide",
+    "type": "single-choice",
+    "prompt": "How do you keep <Teleport> content rendered inline inside its parent container on mobile screens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Set :disabled=\"isMobile\""
+      },
+      {
+        "id": "b",
+        "text": "Set to=\"\""
+      },
+      {
+        "id": "c",
+        "text": "Replace Teleport with v-show"
+      },
+      {
+        "id": "d",
+        "text": "Wrap it in shallowRef"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Passing :disabled=\"true\" keeps Teleport children mounted in place while preserving component state."
+  },
+  {
+    "id": "builtin-components-04",
+    "topic": "builtin-components",
+    "lesson": "keep-alive-and-async",
+    "type": "single-choice",
+    "prompt": "Which lifecycle hooks fire every time a component cached inside <KeepAlive> becomes visible or hidden?",
+    "options": [
+      {
+        "id": "a",
+        "text": "onMounted and onUnmounted"
+      },
+      {
+        "id": "b",
+        "text": "onBeforeMount and onBeforeUnmount"
+      },
+      {
+        "id": "c",
+        "text": "onActivated and onDeactivated"
+      },
+      {
+        "id": "d",
+        "text": "watchEffect and onUpdated"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Cached KeepAlive components stay mounted in memory and notify you via onActivated and onDeactivated when switched."
+  },
+  {
+    "id": "builtin-components-05",
+    "topic": "builtin-components",
+    "lesson": "keep-alive-and-async",
+    "type": "single-choice",
+    "prompt": "Why should dynamic component references passed to <component :is=\"activeTab\" /> use shallowRef() instead of ref()?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ref() strips template compilation from SFCs"
+      },
+      {
+        "id": "b",
+        "text": "Component definition objects do not need deep reactive Proxy conversion, which wastes work and triggers a warning"
+      },
+      {
+        "id": "c",
+        "text": "KeepAlive ignores components stored inside ref()"
+      },
+      {
+        "id": "d",
+        "text": "shallowRef() automatically persists tabs to URL history"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Storing component objects in shallowRef avoids deep Proxy overhead on component definitions."
+  },
+  {
+    "id": "builtin-components-06",
+    "topic": "builtin-components",
+    "lesson": "keep-alive-and-async",
+    "type": "multiple-choice",
+    "prompt": "Which statements about defineAsyncComponent() are true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It splits an in-page component into a lazy-loaded JavaScript chunk"
+      },
+      {
+        "id": "b",
+        "text": "You can supply loadingComponent, delay, and timeout options"
+      },
+      {
+        "id": "c",
+        "text": "Setting delay: 200 avoids flashing a spinner on fast connections"
+      },
+      {
+        "id": "d",
+        "text": "It is required for Vue Router route definitions"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "defineAsyncComponent lazy-loads in-template components with loading and timeout support; Vue Router routes use () => import(...) directly."
+  },
+  {
+    "id": "builtin-components-07",
+    "topic": "builtin-components",
+    "lesson": "suspense-guide",
+    "type": "single-choice",
+    "prompt": "What is the official stability status of <Suspense> in Vue 3.5?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Deprecated and removed in Vue 3.5"
+      },
+      {
+        "id": "b",
+        "text": "Required for all Pinia actions"
+      },
+      {
+        "id": "c",
+        "text": "Replaced by Teleport defer"
+      },
+      {
+        "id": "d",
+        "text": "Experimental, meaning its API may still change before finalizing"
+      }
+    ],
+    "answer": "d",
+    "explanation": "Vue documentation explicitly marks <Suspense> as experimental; standard apps often prefer { data, loading, error } composables."
+  },
+  {
+    "id": "builtin-components-08",
+    "topic": "builtin-components",
+    "lesson": "suspense-guide",
+    "type": "single-choice",
+    "prompt": "How should you handle rejected Promises thrown inside an async setup() wrapped by <Suspense>?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Register onErrorCaptured() on a parent component (or use error refs)"
+      },
+      {
+        "id": "b",
+        "text": "Pass an #error slot directly to <Suspense>"
+      },
+      {
+        "id": "c",
+        "text": "Add .catch to the <Suspense> tag"
+      },
+      {
+        "id": "d",
+        "text": "Set :disabled=\"true\" on <Suspense>"
+      }
+    ],
+    "answer": "a",
+    "explanation": "<Suspense> does not render errors by itself; capture child errors with onErrorCaptured() in the parent."
+  },
+  {
+    "id": "builtin-components-09",
+    "topic": "builtin-components",
+    "lesson": "keep-alive-and-async",
+    "type": "match-pair",
+    "prompt": "Match each Vue built-in component or helper with its primary job.",
+    "pairs": [
+      {
+        "left": "Teleport",
+        "right": "Render modal DOM outside clipped ancestor containers"
+      },
+      {
+        "left": "KeepAlive",
+        "right": "Preserve inactive tab component state across switches"
+      },
+      {
+        "left": "defineAsyncComponent",
+        "right": "Lazy-load heavy in-template widgets on demand"
+      },
+      {
+        "left": "Suspense",
+        "right": "Coordinate an experimental #fallback across nested async components"
+      }
+    ],
+    "explanation": "Vue built-ins handle DOM teleportation, state caching, lazy widgets, and experimental async boundaries."
   }
 ]
