@@ -268,5 +268,21 @@
     ],
     "definition": "A ref created with shallowRef() that only triggers updates when .value itself is reassigned, skipping deep Proxy wrapping.",
     "definedIn": "shallow-and-raw-reactivity"
+  },
+  {
+    "term": "custom directive",
+    "aliases": [
+      "custom directives"
+    ],
+    "definition": "A reusable v- template attribute defined with lifecycle hooks for low-level DOM manipulation on elements.",
+    "definedIn": "custom-directives-guide"
+  },
+  {
+    "term": "plugin",
+    "aliases": [
+      "plugins"
+    ],
+    "definition": "An object with an install(app, options) method registered via app.use() to extend a Vue application instance.",
+    "definedIn": "vue-plugins-guide"
   }
 ]

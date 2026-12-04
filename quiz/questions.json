@@ -4020,5 +4020,235 @@
     ],
     "answer": "b",
     "explanation": "Transition is for single-element swaps (supporting mode=\"out-in\"), whereas TransitionGroup animates keyed v-for lists."
+  },
+  {
+    "id": "extensibility-and-performance-01",
+    "topic": "extensibility-and-performance",
+    "lesson": "custom-directives-guide",
+    "type": "single-choice",
+    "prompt": "How do you register a local custom directive v-focus inside script setup?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Define a variable starting with v in camelCase, such as const vFocus = { mounted: ... }"
+      },
+      {
+        "id": "b",
+        "text": "Call defineDirective(\"focus\", ...)"
+      },
+      {
+        "id": "c",
+        "text": "Export a focus() function from App.vue"
+      },
+      {
+        "id": "d",
+        "text": "Place it inside style scoped"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Inside script setup, any camelCase variable beginning with v registers automatically as a template directive."
+  },
+  {
+    "id": "extensibility-and-performance-02",
+    "topic": "extensibility-and-performance",
+    "lesson": "custom-directives-guide",
+    "type": "single-choice",
+    "prompt": "In <span v-highlight.bold=\"'#d1f4e2'\">, where does the custom directive read the color string and the .bold flag?",
+    "options": [
+      {
+        "id": "a",
+        "text": "el.value and el.bold"
+      },
+      {
+        "id": "b",
+        "text": "binding.value and binding.modifiers.bold"
+      },
+      {
+        "id": "c",
+        "text": "props.highlight and attrs.bold"
+      },
+      {
+        "id": "d",
+        "text": "vnode.color and binding.arg"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Directive lifecycle hooks receive (el, binding), with binding.value holding the expression result and binding.modifiers holding dot flags."
+  },
+  {
+    "id": "extensibility-and-performance-03",
+    "topic": "extensibility-and-performance",
+    "lesson": "custom-directives-guide",
+    "type": "single-choice",
+    "prompt": "When is a custom directive the right choice over a component or composable?",
+    "options": [
+      {
+        "id": "a",
+        "text": "When building multi-field checkout forms"
+      },
+      {
+        "id": "b",
+        "text": "When managing shared cart state across routes"
+      },
+      {
+        "id": "c",
+        "text": "When performing reusable low-level DOM operations directly on an HTML element"
+      },
+      {
+        "id": "d",
+        "text": "Whenever you need scoped slots"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Components and composables handle UI layout and state; custom directives target direct DOM element tweaks such as auto-focus."
+  },
+  {
+    "id": "extensibility-and-performance-04",
+    "topic": "extensibility-and-performance",
+    "lesson": "vue-plugins-guide",
+    "type": "fill-blank",
+    "prompt": "A Vue plugin object defines an ____(app, options) method that Vue calls when passed to app.use().",
+    "answer": [
+      "install"
+    ],
+    "explanation": "app.use(plugin, options) invokes plugin.install(app, options) before the application mounts."
+  },
+  {
+    "id": "extensibility-and-performance-05",
+    "topic": "extensibility-and-performance",
+    "lesson": "vue-plugins-guide",
+    "type": "single-choice",
+    "prompt": "Why is app.provide(InjectionKey, helper) generally better than app.config.globalProperties inside a Vue 3 plugin?",
+    "options": [
+      {
+        "id": "a",
+        "text": "globalProperties is ignored by Vite builds"
+      },
+      {
+        "id": "b",
+        "text": "globalProperties only works in Vue Router guards"
+      },
+      {
+        "id": "c",
+        "text": "app.provide() skips TypeScript checking"
+      },
+      {
+        "id": "d",
+        "text": "app.provide() with InjectionKey works directly inside script setup with automatic TypeScript inference"
+      }
+    ],
+    "answer": "d",
+    "explanation": "inject(Key) gives exact TypeScript types inside script setup without needing module augmentation for globalProperties."
+  },
+  {
+    "id": "extensibility-and-performance-06",
+    "topic": "extensibility-and-performance",
+    "lesson": "vue-plugins-guide",
+    "type": "single-choice",
+    "prompt": "Why should plugins avoid registering every single page component globally with app.component()?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Global registration prevents Vite from tree-shaking unused components out of lazy bundles"
+      },
+      {
+        "id": "b",
+        "text": "app.component() blocks scoped styles"
+      },
+      {
+        "id": "c",
+        "text": "Vue limits apps to five global components"
+      },
+      {
+        "id": "d",
+        "text": "Global components cannot accept props"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Registering components globally bundles them into the main chunk even if a route never uses them."
+  },
+  {
+    "id": "extensibility-and-performance-07",
+    "topic": "extensibility-and-performance",
+    "lesson": "render-optimizations",
+    "type": "single-choice",
+    "prompt": "How does v-memo=\"[row.id === selectedId, row.stock]\" speed up a 1,000-row v-for list when selectedId changes?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It moves all rows out of the DOM with Teleport"
+      },
+      {
+        "id": "b",
+        "text": "It only re-renders the rows whose memoized expressions changed (typically two rows) and skips the rest"
+      },
+      {
+        "id": "c",
+        "text": "It converts the array into a shallowRef automatically"
+      },
+      {
+        "id": "d",
+        "text": "It freezes the list permanently after mount"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Vue compares the v-memo array entries and skips Virtual DOM patching for every row whose dependencies stayed identical."
+  },
+  {
+    "id": "extensibility-and-performance-08",
+    "topic": "extensibility-and-performance",
+    "lesson": "render-optimizations",
+    "type": "multiple-choice",
+    "prompt": "Which statements about v-once and v-memo are true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "v-once renders an element and its children once and skips future reactive updates"
+      },
+      {
+        "id": "b",
+        "text": "v-memo=\"[]\" with an empty array behaves identically to v-once"
+      },
+      {
+        "id": "c",
+        "text": "Omitting a displayed field from v-memo can leave that field showing stale UI"
+      },
+      {
+        "id": "d",
+        "text": "v-once should be added to every form input in an app"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "v-once and v-memo=\"[]\" skip all subsequent updates; always include every reactive value read inside a v-memo block."
+  },
+  {
+    "id": "extensibility-and-performance-09",
+    "topic": "extensibility-and-performance",
+    "lesson": "render-optimizations",
+    "type": "match-pair",
+    "prompt": "Match each Vue extensibility or optimization tool with its purpose.",
+    "pairs": [
+      {
+        "left": "vFocus directive",
+        "right": "Focus a single DOM element cleanly on mount"
+      },
+      {
+        "left": "app.use(plugin)",
+        "right": "Bundle global directives and typed providers for an app"
+      },
+      {
+        "left": "v-once",
+        "right": "Render static content once and never re-evaluate it"
+      },
+      {
+        "left": "v-memo",
+        "right": "Skip patching large v-for rows unless listed values change"
+      }
+    ],
+    "explanation": "Directives, plugins, v-once, and v-memo address DOM hooks, app setup packaging, and targeted render skipping."
   }
 ]
