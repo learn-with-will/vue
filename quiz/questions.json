@@ -2607,5 +2607,235 @@
       }
     ],
     "explanation": "These four APIs handle DOM refs, accessibility IDs, child exposure, and post-patch timing cleanly."
+  },
+  {
+    "id": "composables-guide-01",
+    "topic": "composables-guide",
+    "lesson": "composables-basics",
+    "type": "single-choice",
+    "prompt": "When two components both call const { y } = useWindowScroll(), how is their state managed?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Both components share one global y ref automatically"
+      },
+      {
+        "id": "b",
+        "text": "Each component gets its own independent y ref created inside useWindowScroll"
+      },
+      {
+        "id": "c",
+        "text": "The second component overwrites the first component state"
+      },
+      {
+        "id": "d",
+        "text": "Vue throws a duplicate composable error"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Calling ref() inside the composable body gives every calling component its own fresh reactive state."
+  },
+  {
+    "id": "composables-guide-02",
+    "topic": "composables-guide",
+    "lesson": "composables-basics",
+    "type": "single-choice",
+    "prompt": "Why should a composable return a plain object of refs ({ x, y }) instead of a reactive({ x, y }) object?",
+    "options": [
+      {
+        "id": "a",
+        "text": "reactive() cannot hold numbers"
+      },
+      {
+        "id": "b",
+        "text": "Returning a plain object lets callers destructure const { x, y } without losing reactivity"
+      },
+      {
+        "id": "c",
+        "text": "Templates cannot unwrap reactive() properties"
+      },
+      {
+        "id": "d",
+        "text": "Plain objects automatically persist to localStorage"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Destructuring a reactive() object breaks reactivity for primitives, whereas destructuring an object of refs preserves each Ref."
+  },
+  {
+    "id": "composables-guide-03",
+    "topic": "composables-guide",
+    "lesson": "composables-basics",
+    "type": "multiple-choice",
+    "prompt": "Which rules apply to writing clean Vue composables?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Name the function starting with use, such as useWindowScroll"
+      },
+      {
+        "id": "b",
+        "text": "Call composables synchronously at the top level of script setup"
+      },
+      {
+        "id": "c",
+        "text": "Attach window listeners in onMounted and remove them in onUnmounted"
+      },
+      {
+        "id": "d",
+        "text": "Call composables inside button click handlers when needed"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Composables use the use* prefix, register lifecycle hooks synchronously in setup, and clean up DOM listeners on unmount."
+  },
+  {
+    "id": "composables-guide-04",
+    "topic": "composables-guide",
+    "lesson": "async-composables",
+    "type": "fill-blank",
+    "prompt": "Inside watchEffect(), call ____(url) to normalize a plain string, a ref, or a getter function into its current value while keeping reactivity.",
+    "answer": [
+      "toValue"
+    ],
+    "explanation": "toValue() accepts values, refs, and getter functions, triggering dependency tracking when called inside watchEffect or computed."
+  },
+  {
+    "id": "composables-guide-05",
+    "topic": "composables-guide",
+    "lesson": "async-composables",
+    "type": "single-choice",
+    "prompt": "Why does useCafeFetch call toValue(url) inside watchEffect() rather than once at the top of the composable?",
+    "options": [
+      {
+        "id": "a",
+        "text": "toValue() throws an error outside watchEffect"
+      },
+      {
+        "id": "b",
+        "text": "Calling toValue() outside watchEffect reads only the initial value and stops tracking reactive changes"
+      },
+      {
+        "id": "c",
+        "text": "watchEffect() blocks fetch() unless toValue() is inside"
+      },
+      {
+        "id": "d",
+        "text": "TypeScript forbids toValue() at top level"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Calling toValue() inside watchEffect lets Vue track the reactive ref or getter and re-run the fetch when it changes."
+  },
+  {
+    "id": "composables-guide-06",
+    "topic": "composables-guide",
+    "lesson": "async-composables",
+    "type": "single-choice",
+    "prompt": "How do you prevent an older slow fetch response from overwriting a newer selection in useCafeFetch?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Use v-show instead of v-if on the loading text"
+      },
+      {
+        "id": "b",
+        "text": "Pass deep: true to watchEffect"
+      },
+      {
+        "id": "c",
+        "text": "Abort the previous AbortController inside onCleanup or onWatcherCleanup"
+      },
+      {
+        "id": "d",
+        "text": "Replace fetch with unref()"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Aborting the active AbortController in watcher cleanup cancels stale in-flight requests whenever the URL changes or component unmounts."
+  },
+  {
+    "id": "composables-guide-07",
+    "topic": "composables-guide",
+    "lesson": "ref-utilities",
+    "type": "single-choice",
+    "prompt": "How can you destructure properties from const order = reactive({ cups: 2 }) while keeping cups reactive?",
+    "options": [
+      {
+        "id": "a",
+        "text": "const { cups } = toRefs(order)"
+      },
+      {
+        "id": "b",
+        "text": "const { cups } = unref(order)"
+      },
+      {
+        "id": "c",
+        "text": "const { cups } = isRef(order)"
+      },
+      {
+        "id": "d",
+        "text": "const { cups } = order"
+      }
+    ],
+    "answer": "a",
+    "explanation": "toRefs(order) creates a linked Ref for every top-level property so destructured variables stay connected to order."
+  },
+  {
+    "id": "composables-guide-08",
+    "topic": "composables-guide",
+    "lesson": "ref-utilities",
+    "type": "match-pair",
+    "prompt": "Match each Vue reactivity utility helper with what it does.",
+    "pairs": [
+      {
+        "left": "toRefs(obj)",
+        "right": "Converts every top-level reactive property into a linked ref"
+      },
+      {
+        "left": "toRef(() => expr)",
+        "right": "Creates a lightweight read-only ref from a getter"
+      },
+      {
+        "left": "unref(val)",
+        "right": "Returns val.value if val is a ref, otherwise val"
+      },
+      {
+        "left": "toValue(val)",
+        "right": "Unwraps a plain value, ref, or getter function"
+      }
+    ],
+    "explanation": "These helpers convert, unwrap, and normalize reactive inputs cleanly across composables and utilities."
+  },
+  {
+    "id": "composables-guide-09",
+    "topic": "composables-guide",
+    "lesson": "ref-utilities",
+    "type": "single-choice",
+    "prompt": "Which statement accurately distinguishes unref(x) from toValue(x)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "unref(x) invokes getter functions while toValue(x) does not"
+      },
+      {
+        "id": "b",
+        "text": "They are identical aliases for the exact same function"
+      },
+      {
+        "id": "c",
+        "text": "toValue(x) only works on primitive strings"
+      },
+      {
+        "id": "d",
+        "text": "toValue(x) invokes getter functions () => ... in addition to unwrapping refs, whereas unref(x) does not"
+      }
+    ],
+    "answer": "d",
+    "explanation": "toValue(x) normalizes plain values, refs, and getter functions; unref(x) only unwraps refs and leaves functions untouched."
   }
 ]

@@ -222,5 +222,13 @@
     ],
     "definition": "A reference obtained via the ref attribute pointing to a mounted DOM element or child component instance.",
     "definedIn": "dom-template-refs"
+  },
+  {
+    "term": "composable",
+    "aliases": [
+      "composables"
+    ],
+    "definition": "A function using Vue Composition API (named use*) that encapsulates and returns stateful reactive logic.",
+    "definedIn": "composables-basics"
   }
 ]
