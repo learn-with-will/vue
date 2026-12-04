@@ -88,5 +88,33 @@
     ],
     "definition": "Connecting a JavaScript expression to an HTML element attribute with v-bind: or its : shorthand.",
     "definedIn": "attribute-binding-guide"
+  },
+  {
+    "term": "reactivity",
+    "aliases": [],
+    "definition": "Vue tracking state reads and automatically updating every template expression that depends on them.",
+    "definedIn": "ref-state"
+  },
+  {
+    "term": "ref",
+    "aliases": [
+      "refs"
+    ],
+    "definition": "A reactive wrapper object created by ref() that holds its inner value on a .value property.",
+    "definedIn": "ref-state"
+  },
+  {
+    "term": "Proxy",
+    "aliases": [],
+    "definition": "A built-in JavaScript wrapper that intercepts property reads and writes on an object for reactivity tracking.",
+    "definedIn": "reactive-state"
+  },
+  {
+    "term": "computed property",
+    "aliases": [
+      "computed properties"
+    ],
+    "definition": "A read-only reactive ref derived from other reactive state whose value is cached until its dependencies change.",
+    "definedIn": "computed-guide"
   }
 ]

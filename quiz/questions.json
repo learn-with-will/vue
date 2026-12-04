@@ -460,5 +460,268 @@
     ],
     "answer": "c",
     "explanation": "Predefined UI states belong in scoped CSS classes toggled via :class, keeping :style for truly dynamic runtime numbers or colors."
+  },
+  {
+    "id": "reactivity-basics-01",
+    "topic": "reactivity-basics",
+    "lesson": "ref-state",
+    "type": "single-choice",
+    "prompt": "How do you increment const cups = ref(1) inside script setup?",
+    "options": [
+      {
+        "id": "a",
+        "text": "cups++"
+      },
+      {
+        "id": "b",
+        "text": "cups.value++"
+      },
+      {
+        "id": "c",
+        "text": "this.cups++"
+      },
+      {
+        "id": "d",
+        "text": "ref(cups + 1)"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Inside script setup, a ref is a container object whose current value lives on .value, so you write cups.value++."
+  },
+  {
+    "id": "reactivity-basics-02",
+    "topic": "reactivity-basics",
+    "lesson": "ref-state",
+    "type": "single-choice",
+    "prompt": "Why does {{ cups + 1 }} work in a template without writing .value?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Templates turn all numbers into plain strings"
+      },
+      {
+        "id": "b",
+        "text": "ref() returns a primitive number directly"
+      },
+      {
+        "id": "c",
+        "text": "Vue automatically unwraps top-level refs inside templates"
+      },
+      {
+        "id": "d",
+        "text": "TypeScript removes .value before compilation"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Vue automatically unwraps top-level ref bindings exposed from script setup when evaluating template expressions."
+  },
+  {
+    "id": "reactivity-basics-03",
+    "topic": "reactivity-basics",
+    "lesson": "ref-state",
+    "type": "single-choice",
+    "prompt": "Given const order = { count: ref(2) }, what happens in the template expression {{ order.count + 1 }}?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It prints 3 because all nested refs unwrap everywhere"
+      },
+      {
+        "id": "b",
+        "text": "It evaluates [object Object]1 because order.count is not a top-level ref"
+      },
+      {
+        "id": "c",
+        "text": "It throws a ReferenceError at mount time"
+      },
+      {
+        "id": "d",
+        "text": "It increments order.count.value automatically"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Only top-level refs unwrap in expressions like + 1. Destructure const { count } = order or use order.count.value."
+  },
+  {
+    "id": "reactivity-basics-04",
+    "topic": "reactivity-basics",
+    "lesson": "reactive-state",
+    "type": "multiple-choice",
+    "prompt": "Which statements about reactive() are true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It works on objects, arrays, Maps, and Sets"
+      },
+      {
+        "id": "b",
+        "text": "Destructuring a primitive property like const { cups } = order loses reactivity"
+      },
+      {
+        "id": "c",
+        "text": "It returns a Proxy that is not strictly equal to the raw object"
+      },
+      {
+        "id": "d",
+        "text": "It accepts primitive numbers such as reactive(0)"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "reactive() wraps objects and collections in a Proxy, cannot wrap primitives, and loses tracking if properties are destructured."
+  },
+  {
+    "id": "reactivity-basics-05",
+    "topic": "reactivity-basics",
+    "lesson": "reactive-state",
+    "type": "single-choice",
+    "prompt": "Why do the official Vue docs recommend ref() as the default over reactive()?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ref() works for any type and lets you replace the whole value safely via .value"
+      },
+      {
+        "id": "b",
+        "text": "reactive() was deprecated in Vue 3.5"
+      },
+      {
+        "id": "c",
+        "text": "reactive() cannot track nested object properties"
+      },
+      {
+        "id": "d",
+        "text": "ref() disables JavaScript Proxy usage completely"
+      }
+    ],
+    "answer": "a",
+    "explanation": "ref() supports both primitives and objects and preserves reactivity even when replacing the entire object via .value."
+  },
+  {
+    "id": "reactivity-basics-06",
+    "topic": "reactivity-basics",
+    "lesson": "computed-guide",
+    "type": "single-choice",
+    "prompt": "What is the main advantage of computed() over calling a plain helper function in a template?",
+    "options": [
+      {
+        "id": "a",
+        "text": "computed() persists values to localStorage automatically"
+      },
+      {
+        "id": "b",
+        "text": "computed() skips TypeScript type checking"
+      },
+      {
+        "id": "c",
+        "text": "computed() accepts async network requests directly"
+      },
+      {
+        "id": "d",
+        "text": "computed() caches its result and only recalculates when a reactive dependency changes"
+      }
+    ],
+    "answer": "d",
+    "explanation": "A computed property caches its output and avoids re-running unless one of its tracked reactive dependencies changes."
+  },
+  {
+    "id": "reactivity-basics-07",
+    "topic": "reactivity-basics",
+    "lesson": "computed-guide",
+    "type": "fill-blank",
+    "prompt": "To create a writable computed property, pass an object with get and ____ functions to computed().",
+    "answer": [
+      "set"
+    ],
+    "explanation": "Passing { get, set } to computed() enables reading and assigning to the derived ref."
+  },
+  {
+    "id": "reactivity-basics-08",
+    "topic": "reactivity-basics",
+    "lesson": "computed-guide",
+    "type": "single-choice",
+    "prompt": "What rule must a computed() getter follow?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It must be pure and free of side effects such as mutating other refs"
+      },
+      {
+        "id": "b",
+        "text": "It must call onMounted inside the callback"
+      },
+      {
+        "id": "c",
+        "text": "It must always return an array"
+      },
+      {
+        "id": "d",
+        "text": "It must modify the DOM directly"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Computed getters should only derive and return a value without mutating state or triggering side effects."
+  },
+  {
+    "id": "reactivity-basics-09",
+    "topic": "reactivity-basics",
+    "lesson": "project-drink-card",
+    "type": "single-choice",
+    "prompt": "In the café drink card project, how does the minus button stay disabled when quantity is 1?",
+    "options": [
+      {
+        "id": "a",
+        "text": "By deleting the button with v-html"
+      },
+      {
+        "id": "b",
+        "text": "By binding :disabled=\"!canDecrement\" to a computed boolean"
+      },
+      {
+        "id": "c",
+        "text": "By setting disabled=\"canDecrement\" without a colon"
+      },
+      {
+        "id": "d",
+        "text": "By mutating the DOM inside computed()"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A computed boolean canDecrement = computed(() => quantity.value > 1) drives :disabled=\"!canDecrement\" declaratively."
+  },
+  {
+    "id": "reactivity-basics-10",
+    "topic": "reactivity-basics",
+    "lesson": "project-drink-card",
+    "type": "ordering",
+    "prompt": "Put the steps in order for how clicking + updates Total on the café drink card.",
+    "items": [
+      {
+        "id": "s1",
+        "text": "User clicks the + button to increment quantity.value"
+      },
+      {
+        "id": "s2",
+        "text": "Vue marks totalPrice computed cache as stale"
+      },
+      {
+        "id": "s3",
+        "text": "totalPrice recalculates from unitPrice and quantity"
+      },
+      {
+        "id": "s4",
+        "text": "Vue updates the Total text in the DOM"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "Mutating quantity.value invalidates totalPrice, which recalculates once before Vue updates the DOM."
   }
 ]

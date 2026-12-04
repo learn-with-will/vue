@@ -109,7 +109,7 @@ This course takes you through three tracks centered on **Corner Café**:
 
 - **Foundations:** set up your project, write templates, track state, handle forms, and build an interactive café cart.
 - **Building real apps:** communicate across components, write reusable composables, add pages with Vue Router 5, and share state with Pinia 4.
-- **Professional Vue:** understand Proxy internals, use built-in components and animations, type-check with `vue-tsc`, and test with Vitest 5.
+- **Professional Vue:** understand reactivity internals, use built-in components and animations, type-check with `vue-tsc`, and test with Vitest 5.
 
 ## Common mistakes
 
@@ -119,7 +119,7 @@ This course takes you through three tracks centered on **Corner Café**:
 ## Recap
 
 - Vue is a progressive framework for building user interfaces with declarative templates.
-- You can use Vue from a plain HTML `<script>` tag or in a full Vite application.
+- You can use Vue from a plain HTML `<script>` tag or in a full bundled application.
 - Both Options API and Composition API are supported; `<script setup>` is the recommended default for new projects.
 
 **You now know what Vue is and why `<script setup>` is our default.** Next, lesson 1.2 creates your first Corner Café project and mounts it to the page.
