@@ -109,7 +109,7 @@ This course takes you through three tracks centered on **Corner Café**:
 
 - **Foundations:** set up your project, write templates, track state, handle forms, and build an interactive café cart.
 - **Building real apps:** communicate across components, write reusable composables, add pages with Vue Router 5, and share state with Pinia 4.
-- **Professional Vue:** understand reactivity internals, use built-in components and animations, type-check with `vue-tsc`, and test with Vitest 5.
+- **Professional Vue:** understand how state tracking works under the hood, use built-in components and animations, type-check with `vue-tsc`, and test with Vitest 5.
 
 ## Common mistakes
 

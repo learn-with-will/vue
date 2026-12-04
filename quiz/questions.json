@@ -723,5 +723,236 @@
       "s4"
     ],
     "explanation": "Mutating quantity.value invalidates totalPrice, which recalculates once before Vue updates the DOM."
+  },
+  {
+    "id": "rendering-lists-01",
+    "topic": "rendering-lists",
+    "lesson": "conditional-rendering",
+    "type": "single-choice",
+    "prompt": "When is v-show usually a better choice than v-if?",
+    "options": [
+      {
+        "id": "a",
+        "text": "When attaching a condition directly to a template wrapper tag"
+      },
+      {
+        "id": "b",
+        "text": "When chaining multiple branches with v-else-if"
+      },
+      {
+        "id": "c",
+        "text": "When an element is toggled frequently and should keep its DOM state"
+      },
+      {
+        "id": "d",
+        "text": "When you want to skip rendering a heavy modal until it opens once"
+      }
+    ],
+    "answer": "c",
+    "explanation": "v-show only toggles CSS display, making frequent toggles cheap while keeping the element mounted."
+  },
+  {
+    "id": "rendering-lists-02",
+    "topic": "rendering-lists",
+    "lesson": "conditional-rendering",
+    "type": "single-choice",
+    "prompt": "How can you toggle three sibling paragraphs together with v-if without adding a wrapper div?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Put v-show on a template element"
+      },
+      {
+        "id": "b",
+        "text": "Use v-if on a template wrapper element"
+      },
+      {
+        "id": "c",
+        "text": "Assign the same :key to all three paragraphs"
+      },
+      {
+        "id": "d",
+        "text": "Repeat v-else on all three paragraphs"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Using v-if on <template> renders its child elements directly without creating an extra wrapper tag in the DOM."
+  },
+  {
+    "id": "rendering-lists-03",
+    "topic": "rendering-lists",
+    "lesson": "conditional-rendering",
+    "type": "multiple-choice",
+    "prompt": "Which statements accurately describe v-if in Vue 3?",
+    "options": [
+      {
+        "id": "a",
+        "text": "v-if is lazy and does not mount child blocks while false"
+      },
+      {
+        "id": "b",
+        "text": "v-else must appear immediately after v-if or v-else-if"
+      },
+      {
+        "id": "c",
+        "text": "v-if removes elements from the DOM when false"
+      },
+      {
+        "id": "d",
+        "text": "v-if simply sets display: none in CSS"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "v-if truly adds and removes DOM nodes lazily and pairs directly with adjacent v-else-if and v-else siblings."
+  },
+  {
+    "id": "rendering-lists-04",
+    "topic": "rendering-lists",
+    "lesson": "list-rendering",
+    "type": "single-choice",
+    "prompt": "Why does Vue 3 forbid putting v-if and v-for on the same element when v-if reads the loop item?",
+    "options": [
+      {
+        "id": "a",
+        "text": "v-for deletes all v-if directives during build"
+      },
+      {
+        "id": "b",
+        "text": "v-for runs before v-if and hides the loop array"
+      },
+      {
+        "id": "c",
+        "text": "v-if only works on button tags"
+      },
+      {
+        "id": "d",
+        "text": "v-if has higher priority than v-for, so the loop variable is not in scope yet"
+      }
+    ],
+    "answer": "d",
+    "explanation": "In Vue 3, v-if evaluates before v-for on the same element, so the loop alias (such as drink) is undefined."
+  },
+  {
+    "id": "rendering-lists-05",
+    "topic": "rendering-lists",
+    "lesson": "list-rendering",
+    "type": "fill-blank",
+    "prompt": "To help Vue track DOM node identity across list reorders, bind the ____ attribute to a unique string or number ID.",
+    "answer": [
+      "key",
+      ":key"
+    ],
+    "explanation": "A unique primitive :key lets Vue match existing DOM nodes to list items when items move, insert, or delete."
+  },
+  {
+    "id": "rendering-lists-06",
+    "topic": "rendering-lists",
+    "lesson": "list-rendering",
+    "type": "single-choice",
+    "prompt": "Which :key binding is safest for a sortable Corner Café drink list?",
+    "options": [
+      {
+        "id": "a",
+        "text": ":key=\"drink.id\""
+      },
+      {
+        "id": "b",
+        "text": ":key=\"index\""
+      },
+      {
+        "id": "c",
+        "text": ":key=\"drink\""
+      },
+      {
+        "id": "d",
+        "text": "Omitting :key completely"
+      }
+    ],
+    "answer": "a",
+    "explanation": "A stable primitive ID like drink.id stays tied to the same item even when the array is sorted or filtered."
+  },
+  {
+    "id": "rendering-lists-07",
+    "topic": "rendering-lists",
+    "lesson": "project-menu-board",
+    "type": "single-choice",
+    "prompt": "In the café menu board project, how do you filter out sold-out drinks cleanly?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Place v-if=\"!item.available\" on the same li as v-for"
+      },
+      {
+        "id": "b",
+        "text": "Derive a filtered visibleMenu array with computed() and loop over visibleMenu"
+      },
+      {
+        "id": "c",
+        "text": "Mutate the original menu array directly inside the template"
+      },
+      {
+        "id": "d",
+        "text": "Use v-html to build the ul string"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Filtering inside computed() keeps v-if off the v-for element and caches the filtered list automatically."
+  },
+  {
+    "id": "rendering-lists-08",
+    "topic": "rendering-lists",
+    "lesson": "project-menu-board",
+    "type": "single-choice",
+    "prompt": "What does v-for=\"n in 5\" render in a Vue template?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Numbers 0 through 4"
+      },
+      {
+        "id": "b",
+        "text": "Numbers 0 through 5"
+      },
+      {
+        "id": "c",
+        "text": "Numbers 1 through 5"
+      },
+      {
+        "id": "d",
+        "text": "A single element with text 5"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Iterating over an integer n in 5 counts from 1 up to 5 inclusive."
+  },
+  {
+    "id": "rendering-lists-09",
+    "topic": "rendering-lists",
+    "lesson": "list-rendering",
+    "type": "match-pair",
+    "prompt": "Match each rendering pattern with the best directive or tool.",
+    "pairs": [
+      {
+        "left": "Filter a list before rendering",
+        "right": "computed() array passed to v-for"
+      },
+      {
+        "left": "Empty state vs list markup",
+        "right": "v-if and v-else on sibling elements"
+      },
+      {
+        "left": "Frequently toggled sold-out label",
+        "right": "v-show"
+      },
+      {
+        "left": "Track moved list items safely",
+        "right": "Unique primitive :key"
+      }
+    ],
+    "explanation": "Combining computed(), v-if/v-else, v-show, and keyed v-for loops handles conditional lists cleanly."
   }
 ]
