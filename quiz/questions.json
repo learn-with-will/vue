@@ -3790,5 +3790,235 @@
       }
     ],
     "explanation": "Vue built-ins handle DOM teleportation, state caching, lazy widgets, and experimental async boundaries."
+  },
+  {
+    "id": "transitions-01",
+    "topic": "transitions",
+    "lesson": "transition-guide",
+    "type": "single-choice",
+    "prompt": "When does Vue trigger enter and leave CSS transition classes inside <Transition name=\"fade\">?",
+    "options": [
+      {
+        "id": "a",
+        "text": "When the child element mounts or unmounts via v-if, v-show, or dynamic components"
+      },
+      {
+        "id": "b",
+        "text": "Every time any reactive ref in the entire app changes"
+      },
+      {
+        "id": "c",
+        "text": "Only when the browser tab loses focus"
+      },
+      {
+        "id": "d",
+        "text": "Only on static elements with no directives"
+      }
+    ],
+    "answer": "a",
+    "explanation": "<Transition> runs when its single child toggles via v-if, v-show, component :is, or RouterView."
+  },
+  {
+    "id": "transitions-02",
+    "topic": "transitions",
+    "lesson": "transition-guide",
+    "type": "single-choice",
+    "prompt": "Which CSS class prefix replaces v- when you write <Transition name=\"slide\">?",
+    "options": [
+      {
+        "id": "a",
+        "text": "transition-slide-"
+      },
+      {
+        "id": "b",
+        "text": "vue-slide-"
+      },
+      {
+        "id": "c",
+        "text": "slide-"
+      },
+      {
+        "id": "d",
+        "text": "anim-"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Setting name=\"slide\" changes classes from v-enter-active / v-leave-to to slide-enter-active / slide-leave-to."
+  },
+  {
+    "id": "transitions-03",
+    "topic": "transitions",
+    "lesson": "transition-guide",
+    "type": "fill-blank",
+    "prompt": "Add the ____ attribute to <Transition name=\"fade\" ____> if you want the element to animate on its initial page render.",
+    "answer": [
+      "appear"
+    ],
+    "explanation": "The appear prop applies enter transition classes on the initial render of the wrapped node."
+  },
+  {
+    "id": "transitions-04",
+    "topic": "transitions",
+    "lesson": "transition-guide",
+    "type": "match-pair",
+    "prompt": "Match each Transition CSS class with when Vue applies it.",
+    "pairs": [
+      {
+        "left": ".fade-enter-from",
+        "right": "Starting state before enter begins, removed next frame"
+      },
+      {
+        "left": ".fade-enter-active",
+        "right": "Applied during the entire enter transition duration"
+      },
+      {
+        "left": ".fade-leave-to",
+        "right": "Target ending state of the leaving element"
+      },
+      {
+        "left": ".fade-leave-active",
+        "right": "Applied during the entire leave transition duration"
+      }
+    ],
+    "explanation": "Vue adds -from and -active on start, swaps -from to -to on the next frame, and cleans up after transitionend."
+  },
+  {
+    "id": "transitions-05",
+    "topic": "transitions",
+    "lesson": "transition-modes-and-groups",
+    "type": "single-choice",
+    "prompt": "Why do developers add mode=\"out-in\" when swapping two views inside <Transition>?",
+    "options": [
+      {
+        "id": "a",
+        "text": "To skip CSS classes completely"
+      },
+      {
+        "id": "b",
+        "text": "To animate multiple v-for items at once"
+      },
+      {
+        "id": "c",
+        "text": "To disable leave animations"
+      },
+      {
+        "id": "d",
+        "text": "So the departing element finishes leaving before the new element starts entering"
+      }
+    ],
+    "answer": "d",
+    "explanation": "mode=\"out-in\" prevents simultaneous overlapping animations and layout jumps between outgoing and incoming views."
+  },
+  {
+    "id": "transitions-06",
+    "topic": "transitions",
+    "lesson": "transition-modes-and-groups",
+    "type": "single-choice",
+    "prompt": "What wrapper DOM tag does <TransitionGroup name=\"list\"> render if you omit the tag prop?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A div element"
+      },
+      {
+        "id": "b",
+        "text": "A span element"
+      },
+      {
+        "id": "c",
+        "text": "No wrapper element at all (fragment)"
+      },
+      {
+        "id": "d",
+        "text": "A ul element"
+      }
+    ],
+    "answer": "c",
+    "explanation": "In Vue 3, TransitionGroup renders no wrapper element by default unless you specify tag=\"ul\" or another element."
+  },
+  {
+    "id": "transitions-07",
+    "topic": "transitions",
+    "lesson": "transition-modes-and-groups",
+    "type": "multiple-choice",
+    "prompt": "Which rules apply to animating v-for items with <TransitionGroup>?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Every item inside TransitionGroup must have a unique primitive :key"
+      },
+      {
+        "id": "b",
+        "text": "The -move CSS class animates remaining items shifting into new positions"
+      },
+      {
+        "id": "c",
+        "text": "Adding position: absolute to -leave-active lets neighbors slide smoothly during removal"
+      },
+      {
+        "id": "d",
+        "text": "Using array index as :key guarantees smooth deletions"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "TransitionGroup requires unique item IDs (never array index), uses -move for reordering, and pairs nicely with position: absolute on -leave-active."
+  },
+  {
+    "id": "transitions-08",
+    "topic": "transitions",
+    "lesson": "transition-modes-and-groups",
+    "type": "single-choice",
+    "prompt": "When swapping two p tags with v-if and v-else inside <Transition mode=\"out-in\">, why should each p have a distinct key?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because without distinct keys Vue may patch the same p in place instead of running a transition"
+      },
+      {
+        "id": "b",
+        "text": "Because v-else ignores CSS classes without a key"
+      },
+      {
+        "id": "c",
+        "text": "Because Vite fails to compile v-if inside Transition without a key"
+      },
+      {
+        "id": "d",
+        "text": "Because keys set transition duration in milliseconds"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Different key values signal Vue to treat them as two separate DOM elements rather than patching one tag in place."
+  },
+  {
+    "id": "transitions-09",
+    "topic": "transitions",
+    "lesson": "transition-guide",
+    "type": "single-choice",
+    "prompt": "Which statement accurately contrasts <Transition> and <TransitionGroup>?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Transition animates lists while TransitionGroup animates one item"
+      },
+      {
+        "id": "b",
+        "text": "Transition animates one active element or component at a time; TransitionGroup animates multiple v-for items"
+      },
+      {
+        "id": "c",
+        "text": "TransitionGroup supports mode=\"out-in\" while Transition does not"
+      },
+      {
+        "id": "d",
+        "text": "TransitionGroup cannot use CSS classes"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Transition is for single-element swaps (supporting mode=\"out-in\"), whereas TransitionGroup animates keyed v-for lists."
   }
 ]
