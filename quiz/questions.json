@@ -2837,5 +2837,235 @@
     ],
     "answer": "d",
     "explanation": "toValue(x) normalizes plain values, refs, and getter functions; unref(x) only unwraps refs and leaves functions untouched."
+  },
+  {
+    "id": "routing-01",
+    "topic": "routing",
+    "lesson": "router-basics",
+    "type": "single-choice",
+    "prompt": "Why should internal navigation in a Vue SPA use RouterLink instead of a plain HTML anchor tag?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Plain anchor tags cannot render inside template blocks"
+      },
+      {
+        "id": "b",
+        "text": "RouterLink changes the URL and swaps views without reloading the page and losing state"
+      },
+      {
+        "id": "c",
+        "text": "Plain anchor tags disable scoped CSS styles"
+      },
+      {
+        "id": "d",
+        "text": "RouterLink automatically fetches JSON from the server"
+      }
+    ],
+    "answer": "b",
+    "explanation": "RouterLink intercepts clicks to update the route inside Vue Router without triggering a full browser reload."
+  },
+  {
+    "id": "routing-02",
+    "topic": "routing",
+    "lesson": "router-basics",
+    "type": "single-choice",
+    "prompt": "What does createWebHistory() require on a production web server that createWebHashHistory() does not?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A fallback rule that serves index.html for unknown route paths"
+      },
+      {
+        "id": "b",
+        "text": "A GraphQL endpoint on port 4000"
+      },
+      {
+        "id": "c",
+        "text": "Server-side PHP execution"
+      },
+      {
+        "id": "d",
+        "text": "Storing every route inside localStorage"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Clean paths like /menu hit the server directly on refresh, so the server must serve index.html as a fallback."
+  },
+  {
+    "id": "routing-03",
+    "topic": "routing",
+    "lesson": "dynamic-and-nested-routes",
+    "type": "single-choice",
+    "prompt": "What is the difference between useRoute() and useRouter() inside script setup?",
+    "options": [
+      {
+        "id": "a",
+        "text": "useRoute() triggers navigation while useRouter() reads params"
+      },
+      {
+        "id": "b",
+        "text": "They return the exact same object"
+      },
+      {
+        "id": "c",
+        "text": "useRoute() gives the current reactive route location, while useRouter() gives the router instance for push/replace"
+      },
+      {
+        "id": "d",
+        "text": "useRouter() only works in Options API"
+      }
+    ],
+    "answer": "c",
+    "explanation": "useRoute() exposes params, query, and meta for the active route; useRouter() exposes push(), replace(), and go()."
+  },
+  {
+    "id": "routing-04",
+    "topic": "routing",
+    "lesson": "dynamic-and-nested-routes",
+    "type": "single-choice",
+    "prompt": "Why does onMounted() NOT run again when a user navigates directly from /drinks/1 to /drinks/2?",
+    "options": [
+      {
+        "id": "a",
+        "text": "onMounted() never runs on dynamic routes"
+      },
+      {
+        "id": "b",
+        "text": "Vue Router destroys the entire app between params"
+      },
+      {
+        "id": "c",
+        "text": "Dynamic routes disable lifecycle hooks"
+      },
+      {
+        "id": "d",
+        "text": "Vue Router reuses the mounted DrinkDetailView instance, so you must watch route.params.id"
+      }
+    ],
+    "answer": "d",
+    "explanation": "Reusing the same route component avoids re-mounting; watch () => route.params.id to react to parameter changes."
+  },
+  {
+    "id": "routing-05",
+    "topic": "routing",
+    "lesson": "dynamic-and-nested-routes",
+    "type": "fill-blank",
+    "prompt": "In a nested children route under /account, write path: \"____\" (without a leading slash) to match /account/orders.",
+    "answer": [
+      "orders"
+    ],
+    "explanation": "Child route paths without a leading slash resolve relative to the parent route path."
+  },
+  {
+    "id": "routing-06",
+    "topic": "routing",
+    "lesson": "guards-and-lazy-routes",
+    "type": "single-choice",
+    "prompt": "In modern Vue Router 4 and 5, how do you redirect from a router.beforeEach((to) => ...) guard?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Return a route location object such as { name: \"login\" }"
+      },
+      {
+        "id": "b",
+        "text": "Throw an Error inside the guard"
+      },
+      {
+        "id": "c",
+        "text": "Assign window.location.href synchronously"
+      },
+      {
+        "id": "d",
+        "text": "Mutate to.path directly without returning"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Returning a route location redirects cleanly, returning false cancels, and returning undefined allows the navigation."
+  },
+  {
+    "id": "routing-07",
+    "topic": "routing",
+    "lesson": "guards-and-lazy-routes",
+    "type": "multiple-choice",
+    "prompt": "Which statements about route-level code splitting in Vue Router are true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Using component: () => import(\"../views/CheckoutView.vue\") splits the route into a lazy chunk"
+      },
+      {
+        "id": "b",
+        "text": "The lazy chunk downloads only when the user navigates to that route"
+      },
+      {
+        "id": "c",
+        "text": "You do not need to wrap route components in defineAsyncComponent()"
+      },
+      {
+        "id": "d",
+        "text": "Route code splitting breaks RouterLink navigation"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Vue Router supports dynamic import() functions natively on route component definitions to split bundles per route."
+  },
+  {
+    "id": "routing-08",
+    "topic": "routing",
+    "lesson": "guards-and-lazy-routes",
+    "type": "single-choice",
+    "prompt": "Which hook lets a component prompt the user before navigating away from an unsaved order form?",
+    "options": [
+      {
+        "id": "a",
+        "text": "onMounted"
+      },
+      {
+        "id": "b",
+        "text": "onBeforeRouteLeave"
+      },
+      {
+        "id": "c",
+        "text": "defineEmits"
+      },
+      {
+        "id": "d",
+        "text": "createWebHashHistory"
+      }
+    ],
+    "answer": "b",
+    "explanation": "onBeforeRouteLeave runs right before leaving the current route component and can return false to cancel."
+  },
+  {
+    "id": "routing-09",
+    "topic": "routing",
+    "lesson": "router-basics",
+    "type": "match-pair",
+    "prompt": "Match each Vue Router API with its role.",
+    "pairs": [
+      {
+        "left": "RouterLink",
+        "right": "Declarative navigation link without full page reload"
+      },
+      {
+        "left": "RouterView",
+        "right": "Outlet where the matched route component renders"
+      },
+      {
+        "left": "route.meta",
+        "right": "Custom metadata such as requiresAuth attached to a route"
+      },
+      {
+        "left": "router.replace",
+        "right": "Navigate programmatically without adding a history entry"
+      }
+    ],
+    "explanation": "Vue Router pairs declarative template components with route metadata and programmatic navigation methods."
   }
 ]

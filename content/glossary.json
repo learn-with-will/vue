@@ -230,5 +230,21 @@
     ],
     "definition": "A function using Vue Composition API (named use*) that encapsulates and returns stateful reactive logic.",
     "definedIn": "composables-basics"
+  },
+  {
+    "term": "router",
+    "aliases": [
+      "Vue Router"
+    ],
+    "definition": "A client-side navigation library (vue-router) that synchronizes browser URLs with rendered Vue view components.",
+    "definedIn": "router-basics"
+  },
+  {
+    "term": "navigation guard",
+    "aliases": [
+      "navigation guards"
+    ],
+    "definition": "A hook registered on Vue Router that intercepts navigation to allow, cancel, or redirect it.",
+    "definedIn": "guards-and-lazy-routes"
   }
 ]
