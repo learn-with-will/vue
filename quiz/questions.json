@@ -2133,5 +2133,244 @@
       }
     ],
     "explanation": "Slots connect child <slot> outlets to parent <template #name> blocks."
+  },
+  {
+    "id": "dependency-injection-01",
+    "topic": "dependency-injection",
+    "lesson": "provide-inject-basics",
+    "type": "single-choice",
+    "prompt": "What problem do provide() and inject() solve in a deep Vue component tree?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Replacing CSS scoped attributes across pages"
+      },
+      {
+        "id": "b",
+        "text": "Avoiding prop drilling through intermediate components that do not use the data"
+      },
+      {
+        "id": "c",
+        "text": "Compiling templates faster in Vite"
+      },
+      {
+        "id": "d",
+        "text": "Persisting form state into IndexedDB"
+      }
+    ],
+    "answer": "b",
+    "explanation": "provide() and inject() send data straight from an ancestor to any descendant without forwarding props through middle layers."
+  },
+  {
+    "id": "dependency-injection-02",
+    "topic": "dependency-injection",
+    "lesson": "provide-inject-basics",
+    "type": "single-choice",
+    "prompt": "How do you make a provided value available to every component in the application from src/main.ts?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Call provide() inside index.html"
+      },
+      {
+        "id": "b",
+        "text": "Call app.provide(key, value) after app.mount()"
+      },
+      {
+        "id": "c",
+        "text": "Call app.provide(key, value) before app.mount()"
+      },
+      {
+        "id": "d",
+        "text": "Export a global let variable from App.vue"
+      }
+    ],
+    "answer": "c",
+    "explanation": "app.provide() registers app-level dependencies and must run before app.mount(\"#app\")."
+  },
+  {
+    "id": "dependency-injection-03",
+    "topic": "dependency-injection",
+    "lesson": "provide-inject-basics",
+    "type": "single-choice",
+    "prompt": "Can a parent component inject a value provided by one of its child components?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Yes, injection walks both up and down the tree"
+      },
+      {
+        "id": "b",
+        "text": "Yes, if the child uses defineExpose"
+      },
+      {
+        "id": "c",
+        "text": "Only when using Options API"
+      },
+      {
+        "id": "d",
+        "text": "No, inject() only looks upward through ancestor components and app.provide"
+      }
+    ],
+    "answer": "d",
+    "explanation": "Dependency injection flows downward from ancestors (and app.provide) to descendants only."
+  },
+  {
+    "id": "dependency-injection-04",
+    "topic": "dependency-injection",
+    "lesson": "provide-inject-basics",
+    "type": "fill-blank",
+    "prompt": "Passing a second argument in inject(\"cafeName\", ____) avoids returning undefined when no ancestor provided the key.",
+    "answer": [
+      "\"Local Café\"",
+      "'Local Café'",
+      "fallback",
+      "defaultValue"
+    ],
+    "explanation": "The second parameter to inject() supplies a default fallback value if no matching provider exists."
+  },
+  {
+    "id": "dependency-injection-05",
+    "topic": "dependency-injection",
+    "lesson": "typed-provide-inject",
+    "type": "single-choice",
+    "prompt": "Why should you pass Symbol() typed with InjectionKey<T> instead of a plain string key?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It avoids key collisions across plugins and infers exact TypeScript types in inject()"
+      },
+      {
+        "id": "b",
+        "text": "Plain string keys cannot carry reactive refs"
+      },
+      {
+        "id": "c",
+        "text": "Vite removes string keys during production builds"
+      },
+      {
+        "id": "d",
+        "text": "Symbols automatically persist values to localStorage"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Unique Symbol keys prevent name collisions while InjectionKey<T> preserves TypeScript types across provide and inject."
+  },
+  {
+    "id": "dependency-injection-06",
+    "topic": "dependency-injection",
+    "lesson": "typed-provide-inject",
+    "type": "single-choice",
+    "prompt": "What happens if you pass provide(Key, currency.value) instead of provide(Key, currency)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Descendants become doubly reactive"
+      },
+      {
+        "id": "b",
+        "text": "Descendants receive a plain static snapshot and will not update when currency changes"
+      },
+      {
+        "id": "c",
+        "text": "Vue wraps the string in a reactive Proxy automatically"
+      },
+      {
+        "id": "d",
+        "text": "TypeScript automatically converts it back to a Ref"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Passing .value unwraps the ref into a plain primitive; pass the ref (or readonly(ref)) itself to keep reactivity."
+  },
+  {
+    "id": "dependency-injection-07",
+    "topic": "dependency-injection",
+    "lesson": "typed-provide-inject",
+    "type": "multiple-choice",
+    "prompt": "Which practices keep shared reactive provide/inject state maintainable?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Wrap provided refs with readonly() so children cannot mutate them directly"
+      },
+      {
+        "id": "b",
+        "text": "Provide an explicit updater function alongside the readonly ref"
+      },
+      {
+        "id": "c",
+        "text": "Export typed InjectionKey symbols from a dedicated module"
+      },
+      {
+        "id": "d",
+        "text": "Call inject() asynchronously after an await fetch()"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Using readonly(), updater callbacks, and typed InjectionKey symbols enforces clean ownership; inject() must run synchronously in setup."
+  },
+  {
+    "id": "dependency-injection-08",
+    "topic": "dependency-injection",
+    "lesson": "typed-provide-inject",
+    "type": "single-choice",
+    "prompt": "What TypeScript type does inject(CurrencyKey) return when no fallback value is supplied?",
+    "options": [
+      {
+        "id": "a",
+        "text": "CurrencyContext"
+      },
+      {
+        "id": "b",
+        "text": "Ref<CurrencyContext>"
+      },
+      {
+        "id": "c",
+        "text": "CurrencyContext | undefined"
+      },
+      {
+        "id": "d",
+        "text": "never"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Without a fallback argument, TypeScript includes undefined in the return type because no ancestor is guaranteed to provide it."
+  },
+  {
+    "id": "dependency-injection-09",
+    "topic": "dependency-injection",
+    "lesson": "provide-inject-basics",
+    "type": "ordering",
+    "prompt": "Put the steps to share and consume a typed reactive currency context in order.",
+    "items": [
+      {
+        "id": "s1",
+        "text": "Define and export CurrencyKey as Symbol typed with InjectionKey"
+      },
+      {
+        "id": "s2",
+        "text": "Call provide(CurrencyKey, { currency: readonly(currency), setCurrency }) in App.vue"
+      },
+      {
+        "id": "s3",
+        "text": "Call inject(CurrencyKey, fallback) synchronously in a deep child component"
+      },
+      {
+        "id": "s4",
+        "text": "Invoke setCurrency from the child to trigger a reactive update from the owner"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "Define the InjectionKey first, provide the readonly ref and setter in the ancestor, inject it in the descendant, and call the setter."
   }
 ]

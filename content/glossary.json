@@ -200,5 +200,19 @@
     ],
     "definition": "A slot where the child passes attributes onto <slot :prop=\"value\"> so the parent can destructure them via #name=\"{ prop }\".",
     "definedIn": "scoped-slots-guide"
+  },
+  {
+    "term": "prop drilling",
+    "aliases": [],
+    "definition": "Passing props down through intermediate components that do not use the data themselves, just to reach a deep descendant.",
+    "definedIn": "provide-inject-basics"
+  },
+  {
+    "term": "injection key",
+    "aliases": [
+      "injection keys"
+    ],
+    "definition": "A unique Symbol typed with Vue InjectionKey<T> so provide() and inject() share exact TypeScript types safely.",
+    "definedIn": "typed-provide-inject"
   }
 ]
