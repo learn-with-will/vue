@@ -64,5 +64,29 @@
     ],
     "definition": "Component styles transformed with a unique data-v-* attribute so they do not affect other components.",
     "definedIn": "single-file-components"
+  },
+  {
+    "term": "interpolation",
+    "aliases": [
+      "text interpolation"
+    ],
+    "definition": "Inserting a dynamic JavaScript value as plain text inside an HTML tag using double curly braces ({{ }}).",
+    "definedIn": "template-syntax"
+  },
+  {
+    "term": "directive",
+    "aliases": [
+      "directives"
+    ],
+    "definition": "A special v- prefixed attribute that applies reactive behavior to a rendered DOM element.",
+    "definedIn": "template-syntax"
+  },
+  {
+    "term": "attribute binding",
+    "aliases": [
+      "attribute bindings"
+    ],
+    "definition": "Connecting a JavaScript expression to an HTML element attribute with v-bind: or its : shorthand.",
+    "definedIn": "attribute-binding-guide"
   }
 ]

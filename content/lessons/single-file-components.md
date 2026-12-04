@@ -101,4 +101,4 @@ Sometimes a parent component needs to style HTML rendered inside a child compone
 - `<style scoped>` isolates component CSS using compiler-generated `data-v-*` attributes.
 - Use `:deep()` sparingly when a scoped rule must target nested child elements.
 
-**You now understand how `.vue` files are structured and scoped.** Next, chapter 2 teaches template syntax, directives, and dynamic bindings.
+**You now understand how `.vue` files are structured and scoped.** Next, chapter 2 teaches template syntax and dynamic HTML bindings.

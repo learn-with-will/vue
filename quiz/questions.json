@@ -229,5 +229,236 @@
     ],
     "answer": "b",
     "explanation": "Scoped styles rewrite selectors with [data-v-...], which does not match elements outside the component template such as body."
+  },
+  {
+    "id": "templates-and-bindings-01",
+    "topic": "templates-and-bindings",
+    "lesson": "template-syntax",
+    "type": "single-choice",
+    "prompt": "What kind of JavaScript code is allowed inside {{ }} text interpolation?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Any single JavaScript expression that evaluates to a value"
+      },
+      {
+        "id": "b",
+        "text": "Variable declarations such as const price = 4"
+      },
+      {
+        "id": "c",
+        "text": "Multi-line if/else statements"
+      },
+      {
+        "id": "d",
+        "text": "CSS rules and media queries"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Mustache interpolation accepts a single JavaScript expression, such as a variable, method call, or ternary expression."
+  },
+  {
+    "id": "templates-and-bindings-02",
+    "topic": "templates-and-bindings",
+    "lesson": "template-syntax",
+    "type": "single-choice",
+    "prompt": "Why should you avoid passing user-submitted strings to v-html?",
+    "options": [
+      {
+        "id": "a",
+        "text": "v-html disables CSS classes on the page"
+      },
+      {
+        "id": "b",
+        "text": "v-html only works in Options API components"
+      },
+      {
+        "id": "c",
+        "text": "v-html inserts raw HTML without escaping, creating an XSS security risk"
+      },
+      {
+        "id": "d",
+        "text": "v-html converts numbers into undefined"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Unlike {{ }} interpolation, v-html does not escape HTML characters, so untrusted input can inject malicious scripts."
+  },
+  {
+    "id": "templates-and-bindings-03",
+    "topic": "templates-and-bindings",
+    "lesson": "template-syntax",
+    "type": "match-pair",
+    "prompt": "Match each Vue directive with its job or shorthand.",
+    "pairs": [
+      {
+        "left": "v-bind",
+        "right": "Binds an HTML attribute using the : shorthand"
+      },
+      {
+        "left": "v-on",
+        "right": "Listens to DOM events using the @ shorthand"
+      },
+      {
+        "left": "v-for",
+        "right": "Repeats an element for every item in a list"
+      },
+      {
+        "left": "v-model",
+        "right": "Creates a two-way binding on a form control"
+      }
+    ],
+    "explanation": "Vue directives begin with v- and attach specific reactive behaviors to template elements."
+  },
+  {
+    "id": "templates-and-bindings-04",
+    "topic": "templates-and-bindings",
+    "lesson": "attribute-binding-guide",
+    "type": "fill-blank",
+    "prompt": "In Vue 3.4+, when both the attribute and the script variable are named src, you can shorten :src=\"src\" to simply ____.",
+    "answer": [
+      ":src",
+      "v-bind:src"
+    ],
+    "explanation": "Same-name shorthand lets you write :src instead of :src=\"src\" when the local variable matches the attribute name."
+  },
+  {
+    "id": "templates-and-bindings-05",
+    "topic": "templates-and-bindings",
+    "lesson": "attribute-binding-guide",
+    "type": "single-choice",
+    "prompt": "What does Vue render in the DOM for <button :disabled=\"isSoldOut\"> when isSoldOut is false?",
+    "options": [
+      {
+        "id": "a",
+        "text": "<button disabled=\"false\">"
+      },
+      {
+        "id": "b",
+        "text": "<button>"
+      },
+      {
+        "id": "c",
+        "text": "<button disabled=\"\">"
+      },
+      {
+        "id": "d",
+        "text": "<button disabled=\"null\">"
+      }
+    ],
+    "answer": "b",
+    "explanation": "When a bound attribute evaluates to false, null, or undefined, Vue omits the attribute from the rendered element."
+  },
+  {
+    "id": "templates-and-bindings-06",
+    "topic": "templates-and-bindings",
+    "lesson": "attribute-binding-guide",
+    "type": "single-choice",
+    "prompt": "How do you bind every key-value pair of an attrs object onto a single element?",
+    "options": [
+      {
+        "id": "a",
+        "text": "v-bind:all=\"attrs\""
+      },
+      {
+        "id": "b",
+        "text": ":spread=\"attrs\""
+      },
+      {
+        "id": "c",
+        "text": "{{ ...attrs }}"
+      },
+      {
+        "id": "d",
+        "text": "v-bind=\"attrs\""
+      }
+    ],
+    "answer": "d",
+    "explanation": "Passing an object to v-bind without an attribute argument applies all properties of that object as attributes."
+  },
+  {
+    "id": "templates-and-bindings-07",
+    "topic": "templates-and-bindings",
+    "lesson": "class-and-style",
+    "type": "multiple-choice",
+    "prompt": "Which statements about :class bindings in Vue are true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A static class attribute merges with a dynamic :class binding"
+      },
+      {
+        "id": "b",
+        "text": "Keys in a :class object toggle on when their value is truthy"
+      },
+      {
+        "id": "c",
+        "text": "Hyphenated class names like sold-out must be quoted in an object literal"
+      },
+      {
+        "id": "d",
+        "text": "Adding :class removes any static class attribute on the same element"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Vue merges static class and dynamic :class, toggles object keys by truthiness, and requires standard JS quotes around hyphenated keys."
+  },
+  {
+    "id": "templates-and-bindings-08",
+    "topic": "templates-and-bindings",
+    "lesson": "class-and-style",
+    "type": "single-choice",
+    "prompt": "Which inline style binding correctly sets a dynamic padding and background color?",
+    "options": [
+      {
+        "id": "a",
+        "text": ":style=\"{ backgroundColor: hex, padding: 12 }\""
+      },
+      {
+        "id": "b",
+        "text": ":style=\"{ backgroundColor: hex, padding: '12px' }\""
+      },
+      {
+        "id": "c",
+        "text": "style=\"{{ hex }}\""
+      },
+      {
+        "id": "d",
+        "text": ":style=\"backgroundColor = hex\""
+      }
+    ],
+    "answer": "b",
+    "explanation": ":style expects an object (or array of objects) with camelCase or quoted CSS property names and valid CSS string values including units."
+  },
+  {
+    "id": "templates-and-bindings-09",
+    "topic": "templates-and-bindings",
+    "lesson": "class-and-style",
+    "type": "single-choice",
+    "prompt": "When should you prefer :class over :style?",
+    "options": [
+      {
+        "id": "a",
+        "text": "For dynamic mouse coordinates during a drag"
+      },
+      {
+        "id": "b",
+        "text": "For server-provided hex accent colors"
+      },
+      {
+        "id": "c",
+        "text": "For finite component states such as active, selected, or sold-out"
+      },
+      {
+        "id": "d",
+        "text": "Whenever you need to pass multiple CSS values"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Predefined UI states belong in scoped CSS classes toggled via :class, keeping :style for truly dynamic runtime numbers or colors."
   }
 ]
