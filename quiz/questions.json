@@ -954,5 +954,235 @@
       }
     ],
     "explanation": "Combining computed(), v-if/v-else, v-show, and keyed v-for loops handles conditional lists cleanly."
+  },
+  {
+    "id": "events-and-forms-01",
+    "topic": "events-and-forms",
+    "lesson": "event-handling",
+    "type": "single-choice",
+    "prompt": "What does adding .prevent to @submit.prevent=\"saveOrder\" do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Runs saveOrder at most once"
+      },
+      {
+        "id": "b",
+        "text": "Calls event.preventDefault() so the form submit does not reload the page"
+      },
+      {
+        "id": "c",
+        "text": "Stops the event from firing on child inputs"
+      },
+      {
+        "id": "d",
+        "text": "Prevents TypeScript from checking saveOrder"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The .prevent modifier calls event.preventDefault() automatically before running your event handler."
+  },
+  {
+    "id": "events-and-forms-02",
+    "topic": "events-and-forms",
+    "lesson": "event-handling",
+    "type": "single-choice",
+    "prompt": "How do you pass both a drink name and the native MouseEvent into an inline click handler?",
+    "options": [
+      {
+        "id": "a",
+        "text": "@click=\"addDrink('Latte', this)\""
+      },
+      {
+        "id": "b",
+        "text": "@click=\"addDrink('Latte', event)\""
+      },
+      {
+        "id": "c",
+        "text": "@click=\"addDrink('Latte', $event)\""
+      },
+      {
+        "id": "d",
+        "text": "@click=\"addDrink('Latte')\" without extra arguments"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Inside inline template event expressions, the special $event variable passes the native DOM event object."
+  },
+  {
+    "id": "events-and-forms-03",
+    "topic": "events-and-forms",
+    "lesson": "event-handling",
+    "type": "match-pair",
+    "prompt": "Match each event or key modifier with its DOM behavior.",
+    "pairs": [
+      {
+        "left": ".stop",
+        "right": "Calls event.stopPropagation() to block bubbling"
+      },
+      {
+        "left": ".self",
+        "right": "Triggers only when event.target equals the element itself"
+      },
+      {
+        "left": ".once",
+        "right": "Runs the handler at most one time"
+      },
+      {
+        "left": ".enter",
+        "right": "Fires only when the Enter key is pressed"
+      }
+    ],
+    "explanation": "Vue event and key modifiers express common DOM event checks concisely in templates."
+  },
+  {
+    "id": "events-and-forms-04",
+    "topic": "events-and-forms",
+    "lesson": "event-handling",
+    "type": "single-choice",
+    "prompt": "Why does @click.self.prevent differ from @click.prevent.self?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Modifiers are applied left to right, so .self.prevent only prevents default on self clicks"
+      },
+      {
+        "id": "b",
+        "text": "The second modifier is always ignored by Vue"
+      },
+      {
+        "id": "c",
+        "text": ".prevent.self only works on input tags"
+      },
+      {
+        "id": "d",
+        "text": ".self.prevent removes the click listener after one click"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Modifier chaining order matters: .prevent.self blocks default on all child clicks too, whereas .self.prevent checks target first."
+  },
+  {
+    "id": "events-and-forms-05",
+    "topic": "events-and-forms",
+    "lesson": "form-v-model",
+    "type": "single-choice",
+    "prompt": "When you attach v-model=\"selectedToppings\" to three checkboxes with value attributes, what should selectedToppings be initialized as?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ref(false)"
+      },
+      {
+        "id": "b",
+        "text": "ref(0)"
+      },
+      {
+        "id": "c",
+        "text": "ref(\"\")"
+      },
+      {
+        "id": "d",
+        "text": "ref([])"
+      }
+    ],
+    "answer": "d",
+    "explanation": "Multiple checkboxes bound to the same v-model store checked values inside an array ref such as ref([])."
+  },
+  {
+    "id": "events-and-forms-06",
+    "topic": "events-and-forms",
+    "lesson": "form-v-model",
+    "type": "fill-blank",
+    "prompt": "To strip leading and trailing spaces automatically from a text input binding, write v-model.____=\"customer\".",
+    "answer": [
+      "trim"
+    ],
+    "explanation": "The .trim modifier removes whitespace from both ends of the user input string."
+  },
+  {
+    "id": "events-and-forms-07",
+    "topic": "events-and-forms",
+    "lesson": "form-v-model",
+    "type": "single-choice",
+    "prompt": "What happens if you put selected on an HTML option element while the select uses v-model=\"size\"?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vue overrides size.value with the selected HTML attribute"
+      },
+      {
+        "id": "b",
+        "text": "Vue throws a compilation error"
+      },
+      {
+        "id": "c",
+        "text": "Vue ignores the HTML selected attribute and uses size.value as the source of truth"
+      },
+      {
+        "id": "d",
+        "text": "The select element becomes read-only"
+      }
+    ],
+    "answer": "c",
+    "explanation": "v-model ignores initial HTML value, checked, and selected attributes and always reads the reactive ref."
+  },
+  {
+    "id": "events-and-forms-08",
+    "topic": "events-and-forms",
+    "lesson": "form-v-model",
+    "type": "multiple-choice",
+    "prompt": "Which statements about v-model modifiers are accurate?",
+    "options": [
+      {
+        "id": "a",
+        "text": ".lazy syncs after the change event instead of every keystroke"
+      },
+      {
+        "id": "b",
+        "text": ".number converts valid numeric strings with parseFloat"
+      },
+      {
+        "id": "c",
+        "text": ".trim removes leading and trailing whitespace"
+      },
+      {
+        "id": "d",
+        "text": ".number works on input type=\"file\" elements"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": ".lazy, .number, and .trim modify text/number syncing, while file inputs are read-only and cannot use v-model."
+  },
+  {
+    "id": "events-and-forms-09",
+    "topic": "events-and-forms",
+    "lesson": "form-v-model",
+    "type": "single-choice",
+    "prompt": "What does v-model.number return when the user types non-numeric text like \"abc\" into a text input?",
+    "options": [
+      {
+        "id": "a",
+        "text": "NaN"
+      },
+      {
+        "id": "b",
+        "text": "0"
+      },
+      {
+        "id": "c",
+        "text": "null"
+      },
+      {
+        "id": "d",
+        "text": "The original string \"abc\""
+      }
+    ],
+    "answer": "d",
+    "explanation": "If parseFloat returns NaN, Vue leaves the original string intact instead of overwriting it with NaN."
   }
 ]

@@ -116,5 +116,19 @@
     ],
     "definition": "A read-only reactive ref derived from other reactive state whose value is cached until its dependencies change.",
     "definedIn": "computed-guide"
+  },
+  {
+    "term": "event modifier",
+    "aliases": [
+      "event modifiers"
+    ],
+    "definition": "A dot-suffixed directive keyword like .prevent or .stop that alters DOM event handling before calling a handler.",
+    "definedIn": "event-handling"
+  },
+  {
+    "term": "two-way binding",
+    "aliases": [],
+    "definition": "Keeping a UI control and a reactive variable synchronized in both directions automatically.",
+    "definedIn": "form-v-model"
   }
 ]
