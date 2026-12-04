@@ -284,5 +284,13 @@
     ],
     "definition": "An object with an install(app, options) method registered via app.use() to extend a Vue application instance.",
     "definedIn": "vue-plugins-guide"
+  },
+  {
+    "term": "generic component",
+    "aliases": [
+      "generic components"
+    ],
+    "definition": "A Vue SFC declaring type parameters on script setup with generic=\"T\" so TypeScript infers T from parent props.",
+    "definedIn": "generic-components-and-vue-tsc"
   }
 ]

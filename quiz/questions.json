@@ -4250,5 +4250,235 @@
       }
     ],
     "explanation": "Directives, plugins, v-once, and v-memo address DOM hooks, app setup packaging, and targeted render skipping."
+  },
+  {
+    "id": "typescript-vue-01",
+    "topic": "typescript-vue",
+    "lesson": "typescript-sfc-guide",
+    "type": "single-choice",
+    "prompt": "What attribute must you add to <script setup> to enable TypeScript syntax and template checking in an SFC?",
+    "options": [
+      {
+        "id": "a",
+        "text": "type=\"ts\""
+      },
+      {
+        "id": "b",
+        "text": "lang=\"ts\""
+      },
+      {
+        "id": "c",
+        "text": "ts=\"strict\""
+      },
+      {
+        "id": "d",
+        "text": "script=\"typescript\""
+      }
+    ],
+    "answer": "b",
+    "explanation": "Adding lang=\"ts\" on <script setup> enables TypeScript in both the script block and template expressions."
+  },
+  {
+    "id": "typescript-vue-02",
+    "topic": "typescript-vue",
+    "lesson": "typescript-sfc-guide",
+    "type": "single-choice",
+    "prompt": "How should you type a ref that starts as null and will later hold a Drink object?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ref<Drink>(null)"
+      },
+      {
+        "id": "b",
+        "text": "ref(null) as Drink"
+      },
+      {
+        "id": "c",
+        "text": "ref<Drink | null>(null)"
+      },
+      {
+        "id": "d",
+        "text": "shallowRef<Drink>()"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Explicitly include null in the generic union ref<Drink | null>(null) so TypeScript allows the initial null value."
+  },
+  {
+    "id": "typescript-vue-03",
+    "topic": "typescript-vue",
+    "lesson": "typescript-sfc-guide",
+    "type": "single-choice",
+    "prompt": "Which helper type reads the methods exposed by defineExpose() on a child script setup component (including generics)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ComponentExposed<typeof Child>"
+      },
+      {
+        "id": "b",
+        "text": "ReturnType<typeof Child>"
+      },
+      {
+        "id": "c",
+        "text": "HTMLElement<typeof Child>"
+      },
+      {
+        "id": "d",
+        "text": "PropType<typeof Child>"
+      }
+    ],
+    "answer": "a",
+    "explanation": "ComponentExposed from vue-component-type-helpers extracts only the public bindings exposed via defineExpose()."
+  },
+  {
+    "id": "typescript-vue-04",
+    "topic": "typescript-vue",
+    "lesson": "typescript-sfc-guide",
+    "type": "multiple-choice",
+    "prompt": "Which TypeScript patterns are recommended in modern Vue 3.5 SFCs?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Type-based defineProps<Props>() with Vue 3.5 destructuring defaults"
+      },
+      {
+        "id": "b",
+        "text": "Tuple syntax defineEmits<{ add: [id: number] }>()"
+      },
+      {
+        "id": "c",
+        "text": "Explicit DOM element generics on useTemplateRef<HTMLInputElement>(\"key\")"
+      },
+      {
+        "id": "d",
+        "text": "Importing defineProps and defineEmits from vue"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Type-based defineProps, tuple defineEmits, and typed useTemplateRef are standard; compiler macros are never imported."
+  },
+  {
+    "id": "typescript-vue-05",
+    "topic": "typescript-vue",
+    "lesson": "generic-components-and-vue-tsc",
+    "type": "fill-blank",
+    "prompt": "To author a generic SFC whose type parameter T is inferred from parent props, write <script setup lang=\"ts\" ____=\"T\">.",
+    "answer": [
+      "generic"
+    ],
+    "explanation": "The generic attribute on <script setup> declares component-level TypeScript type parameters."
+  },
+  {
+    "id": "typescript-vue-06",
+    "topic": "typescript-vue",
+    "lesson": "generic-components-and-vue-tsc",
+    "type": "single-choice",
+    "prompt": "Why should you add extends { id: string } to generic=\"T extends { id: string }\" in GenericSelect.vue?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vue forbids unconstrained generics in templates"
+      },
+      {
+        "id": "b",
+        "text": "So TypeScript knows item.id is guaranteed to exist when the component template binds :key=\"item.id\""
+      },
+      {
+        "id": "c",
+        "text": "To convert T into a reactive Proxy"
+      },
+      {
+        "id": "d",
+        "text": "To allow v-html inside the slot"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Adding an extends constraint lets the component safely access shared fields like item.id while preserving all extra caller fields."
+  },
+  {
+    "id": "typescript-vue-07",
+    "topic": "typescript-vue",
+    "lesson": "generic-components-and-vue-tsc",
+    "type": "single-choice",
+    "prompt": "Why is running plain tsc --noEmit insufficient for a Vue 3 TypeScript project?",
+    "options": [
+      {
+        "id": "a",
+        "text": "tsc does not support ES modules"
+      },
+      {
+        "id": "b",
+        "text": "tsc deletes vite.config.ts"
+      },
+      {
+        "id": "c",
+        "text": "tsc ignores .vue template expressions; use vue-tsc --noEmit to check both .ts and .vue files"
+      },
+      {
+        "id": "d",
+        "text": "tsc only runs in Node 18"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Only vue-tsc compiles and type-checks .vue templates alongside TypeScript source files."
+  },
+  {
+    "id": "typescript-vue-08",
+    "topic": "typescript-vue",
+    "lesson": "generic-components-and-vue-tsc",
+    "type": "single-choice",
+    "prompt": "Does running npx vite build fail if a Vue template contains a TypeScript type mismatch?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Yes, Vite runs vue-tsc automatically on every build"
+      },
+      {
+        "id": "b",
+        "text": "Only if Pinia is installed"
+      },
+      {
+        "id": "c",
+        "text": "Only in development mode"
+      },
+      {
+        "id": "d",
+        "text": "No, Vite strips TypeScript without type-checking; run vue-tsc --noEmit separately before building"
+      }
+    ],
+    "answer": "d",
+    "explanation": "Vite only transpiles TypeScript syntax; run vue-tsc --noEmit in package.json scripts or CI to catch type errors."
+  },
+  {
+    "id": "typescript-vue-09",
+    "topic": "typescript-vue",
+    "lesson": "generic-components-and-vue-tsc",
+    "type": "match-pair",
+    "prompt": "Match each TypeScript Vue feature with what it verifies.",
+    "pairs": [
+      {
+        "left": "generic=\"T\"",
+        "right": "Infers caller item type across props, emits, and scoped slots"
+      },
+      {
+        "left": "vue-tsc --noEmit",
+        "right": "Type-checks both .ts modules and .vue templates"
+      },
+      {
+        "left": "defineEmits<{ add: [id: number] }>",
+        "right": "Enforces exact event names and payload tuple types"
+      },
+      {
+        "left": "useTemplateRef<HTMLInputElement>",
+        "right": "Types a DOM ref as HTMLInputElement | null"
+      }
+    ],
+    "explanation": "TypeScript integration in Vue 3.5 checks scripts, templates, slots, events, and refs end to end."
   }
 ]
