@@ -1672,5 +1672,235 @@
       }
     ],
     "explanation": "DrinkTile stays presentational via props and $attrs, while App.vue owns the cart state and derived total."
+  },
+  {
+    "id": "emits-and-vmodel-01",
+    "topic": "emits-and-vmodel",
+    "lesson": "component-emits",
+    "type": "single-choice",
+    "prompt": "How do you declare a typed add event carrying a drink ID and quantity in script setup?",
+    "options": [
+      {
+        "id": "a",
+        "text": "const emit = defineEmits<{ add: [id: number, qty: number] }>()"
+      },
+      {
+        "id": "b",
+        "text": "const emit = defineProps<{ add: (id: number) => void }>()"
+      },
+      {
+        "id": "c",
+        "text": "import { $emit } from \"vue\""
+      },
+      {
+        "id": "d",
+        "text": "window.addEventListener(\"add\", cb)"
+      }
+    ],
+    "answer": "a",
+    "explanation": "TypeScript tuple syntax inside defineEmits<{ add: [id: number, qty: number] }>() validates both event names and argument types."
+  },
+  {
+    "id": "emits-and-vmodel-02",
+    "topic": "emits-and-vmodel",
+    "lesson": "component-emits",
+    "type": "single-choice",
+    "prompt": "Where is the built-in $emit helper available without calling defineEmits()?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Inside composables only"
+      },
+      {
+        "id": "b",
+        "text": "Inside main.ts before app.mount()"
+      },
+      {
+        "id": "c",
+        "text": "Inside the component template expressions"
+      },
+      {
+        "id": "d",
+        "text": "Inside Pinia store actions"
+      }
+    ],
+    "answer": "c",
+    "explanation": "$emit is exposed inside template expressions; inside script setup you call the emit function returned by defineEmits()."
+  },
+  {
+    "id": "emits-and-vmodel-03",
+    "topic": "emits-and-vmodel",
+    "lesson": "component-emits",
+    "type": "single-choice",
+    "prompt": "Do component events declared in defineEmits() bubble up past the direct parent component?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Yes, all the way to window"
+      },
+      {
+        "id": "b",
+        "text": "Yes, unless .stop is added on the parent"
+      },
+      {
+        "id": "c",
+        "text": "Only when emitted from a button tag"
+      },
+      {
+        "id": "d",
+        "text": "No, component events only notify the direct parent component"
+      }
+    ],
+    "answer": "d",
+    "explanation": "Unlike native DOM events, declared Vue component events never bubble up to grandparent components."
+  },
+  {
+    "id": "emits-and-vmodel-04",
+    "topic": "emits-and-vmodel",
+    "lesson": "component-emits",
+    "type": "multiple-choice",
+    "prompt": "Which statements about defineEmits() in Vue 3 are true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Declaring an event in defineEmits removes that listener from fallthrough $attrs"
+      },
+      {
+        "id": "b",
+        "text": "Parents can listen using kebab-case for a camelCase emitted event name"
+      },
+      {
+        "id": "c",
+        "text": "defineEmits is a compile-time macro and should not be imported"
+      },
+      {
+        "id": "d",
+        "text": "Vue 3 requires the .native modifier for every custom event"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "defineEmits is an unimported macro, maps camelCase to kebab-case, and keeps declared events out of $attrs. .native was removed in Vue 3."
+  },
+  {
+    "id": "emits-and-vmodel-05",
+    "topic": "emits-and-vmodel",
+    "lesson": "define-model-guide",
+    "type": "fill-blank",
+    "prompt": "In Vue 3.4+, call ____<number>() inside script setup to create a two-way bound ref for a component v-model.",
+    "answer": [
+      "defineModel"
+    ],
+    "explanation": "defineModel() compiles to the modelValue prop and update:modelValue emit automatically."
+  },
+  {
+    "id": "emits-and-vmodel-06",
+    "topic": "emits-and-vmodel",
+    "lesson": "define-model-guide",
+    "type": "single-choice",
+    "prompt": "How do you bind a second named two-way model for milk notes onto a custom component?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Use defineModel(\"note\") in the child and v-model:note=\"note\" in the parent"
+      },
+      {
+        "id": "b",
+        "text": "Use defineModel() twice without arguments"
+      },
+      {
+        "id": "c",
+        "text": "Pass v-model=\"[qty, note]\" as an array"
+      },
+      {
+        "id": "d",
+        "text": "Rename the file to ModelNote.vue"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Passing a model name string to defineModel(\"note\") binds cleanly to v-model:note on the parent."
+  },
+  {
+    "id": "emits-and-vmodel-07",
+    "topic": "emits-and-vmodel",
+    "lesson": "define-model-guide",
+    "type": "single-choice",
+    "prompt": "What does Vue compile const count = defineModel<number>() into under the hood?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A global reactive store inside Pinia"
+      },
+      {
+        "id": "b",
+        "text": "A modelValue prop paired with an update:modelValue event"
+      },
+      {
+        "id": "c",
+        "text": "A direct mutation of the parent ref without events"
+      },
+      {
+        "id": "d",
+        "text": "A fallthrough attribute in $attrs"
+      }
+    ],
+    "answer": "b",
+    "explanation": "defineModel() keeps one-way data flow intact by compiling into the standard prop and update event pair."
+  },
+  {
+    "id": "emits-and-vmodel-08",
+    "topic": "emits-and-vmodel",
+    "lesson": "define-model-guide",
+    "type": "single-choice",
+    "prompt": "How can a component inspect and transform custom v-model modifiers such as v-model.capitalize?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Read window.modifiers inside onMounted"
+      },
+      {
+        "id": "b",
+        "text": "Pass .capitalize to defineProps"
+      },
+      {
+        "id": "c",
+        "text": "Destructure [model, modifiers] from defineModel() and supply a set option"
+      },
+      {
+        "id": "d",
+        "text": "Modifiers are only supported on native HTML inputs"
+      }
+    ],
+    "answer": "c",
+    "explanation": "defineModel() returns a tuple [model, modifiers] and supports get/set transform functions."
+  },
+  {
+    "id": "emits-and-vmodel-09",
+    "topic": "emits-and-vmodel",
+    "lesson": "define-model-guide",
+    "type": "match-pair",
+    "prompt": "Match each parent-child communication mechanism with its purpose.",
+    "pairs": [
+      {
+        "left": "defineProps",
+        "right": "Pass read-only data down from parent to child"
+      },
+      {
+        "left": "defineEmits",
+        "right": "Send custom one-way event payloads up to the parent"
+      },
+      {
+        "left": "defineModel",
+        "right": "Sync a two-way v-model binding concisely in Vue 3.4+"
+      },
+      {
+        "left": "v-model:note",
+        "right": "Bind a named model alongside the default v-model"
+      }
+    ],
+    "explanation": "Props, emits, and defineModel cover downward, upward, and two-way component communication."
   }
 ]

@@ -176,5 +176,13 @@
     ],
     "definition": "An attribute or listener passed to a component without being declared in defineProps or defineEmits.",
     "definedIn": "data-flow-and-attrs"
+  },
+  {
+    "term": "custom event",
+    "aliases": [
+      "custom events"
+    ],
+    "definition": "A named notification declared by a child component with defineEmits() and listened to by its parent via @event-name.",
+    "definedIn": "component-emits"
   }
 ]
