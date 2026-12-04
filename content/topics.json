@@ -1,74 +1,239 @@
 [
   {
-    "id": "foundations",
-    "title": "Foundations & Templates",
-    "blurb": "What Vue is, the progressive framework idea, createApp, and template syntax.",
-    "order": 1
+    "id": "getting-started",
+    "title": "Vue and your setup",
+    "blurb": "What Vue is, how Vite scaffolds a Vue 3 project, and how single-file components work.",
+    "order": 1,
+    "track": "foundations",
+    "lessons": [
+      "what-is-vue",
+      "create-vue-app",
+      "single-file-components"
+    ]
   },
   {
-    "id": "reactivity",
-    "title": "Reactivity & Computed",
-    "blurb": "Reactive state with ref and reactive, auto-unwrapping, and computed caching.",
-    "order": 2
+    "id": "templates-and-bindings",
+    "title": "Template syntax and bindings",
+    "blurb": "Render data with text interpolation, directives, dynamic attributes, classes, and styles.",
+    "order": 2,
+    "track": "foundations",
+    "lessons": [
+      "template-syntax",
+      "attribute-binding-guide",
+      "class-and-style"
+    ]
   },
   {
-    "id": "template-directives",
-    "title": "Directives & Render Control",
-    "blurb": "Conditional rendering with v-if and v-show, v-for list keys, and class and style bindings.",
-    "order": 3
+    "id": "reactivity-basics",
+    "title": "Reactivity and computed state",
+    "blurb": "Store reactive state with ref and reactive, derive cached values with computed, and build a drink card.",
+    "order": 3,
+    "track": "foundations",
+    "lessons": [
+      "ref-state",
+      "reactive-state",
+      "computed-guide",
+      "project-drink-card"
+    ]
   },
   {
-    "id": "events-forms",
-    "title": "Events & Form Inputs",
-    "blurb": "Listen to user events with v-on, event modifiers, and two-way binding with v-model.",
-    "order": 4
+    "id": "rendering-lists",
+    "title": "Conditional and list rendering",
+    "blurb": "Show or hide elements with v-if and v-show, render keyed lists with v-for, and build a menu board.",
+    "order": 4,
+    "track": "foundations",
+    "lessons": [
+      "conditional-rendering",
+      "list-rendering",
+      "project-menu-board"
+    ]
   },
   {
-    "id": "lifecycle-watchers",
-    "title": "Lifecycle & Watchers",
-    "blurb": "Hook into component lifecycle phases and watch state with watch and watchEffect.",
-    "order": 5
+    "id": "events-and-forms",
+    "title": "Events and form inputs",
+    "blurb": "Handle DOM events with modifiers and bind form controls cleanly with v-model.",
+    "order": 5,
+    "track": "foundations",
+    "lessons": [
+      "event-handling",
+      "form-v-model"
+    ]
   },
   {
-    "id": "components",
-    "title": "Components & Props",
-    "blurb": "Single-file components with script setup, prop declarations, typing, and one-way flow.",
-    "order": 6
+    "id": "lifecycle-and-watchers",
+    "title": "Lifecycle hooks and watchers",
+    "blurb": "Run setup and cleanup across component lifecycle phases and react to state changes with watchers.",
+    "order": 6,
+    "track": "foundations",
+    "lessons": [
+      "component-lifecycle",
+      "watchers-watch",
+      "watchers-effect-and-timing"
+    ]
   },
   {
-    "id": "events-vmodel",
-    "title": "Emits & Two-Way Binding",
-    "blurb": "Emit custom component events and create two-way component bindings with defineModel.",
-    "order": 7
+    "id": "components-and-props",
+    "title": "Components and props",
+    "blurb": "Split UIs into components, pass typed reactive props, handle fallthrough attributes, and build an interactive cart.",
+    "order": 7,
+    "track": "foundations",
+    "lessons": [
+      "component-basics",
+      "component-props",
+      "data-flow-and-attrs",
+      "project-cafe-cart"
+    ]
   },
   {
-    "id": "slots-provide",
-    "title": "Slots & Dependency Injection",
-    "blurb": "Distribute content with default, named, and scoped slots, and provide/inject deep dependencies.",
-    "order": 8
+    "id": "emits-and-vmodel",
+    "title": "Component events and v-model",
+    "blurb": "Send data back to parent components with typed emits and two-way defineModel bindings.",
+    "order": 8,
+    "track": "real-apps",
+    "lessons": [
+      "component-emits",
+      "define-model-guide"
+    ]
   },
   {
-    "id": "composables",
+    "id": "slots-guide",
+    "title": "Slots and content distribution",
+    "blurb": "Build flexible wrapper components using default, fallback, named, and scoped slots.",
+    "order": 9,
+    "track": "real-apps",
+    "lessons": [
+      "slots-basics",
+      "scoped-slots-guide"
+    ]
+  },
+  {
+    "id": "dependency-injection",
+    "title": "Provide and inject",
+    "blurb": "Share configuration and reactive state down deep component trees with typed injection keys.",
+    "order": 10,
+    "track": "real-apps",
+    "lessons": [
+      "provide-inject-basics",
+      "typed-provide-inject"
+    ]
+  },
+  {
+    "id": "template-refs",
+    "title": "Template refs and DOM timing",
+    "blurb": "Access DOM elements with useTemplateRef, expose child APIs with defineExpose, and wait for DOM updates with nextTick.",
+    "order": 11,
+    "track": "real-apps",
+    "lessons": [
+      "dom-template-refs",
+      "component-refs-and-next-tick"
+    ]
+  },
+  {
+    "id": "composables-guide",
     "title": "Composables",
-    "blurb": "Extract and reuse stateful component logic with Composition API functions.",
-    "order": 9
+    "blurb": "Extract reusable stateful logic into clean Composition API functions and ref utility helpers.",
+    "order": 12,
+    "track": "real-apps",
+    "lessons": [
+      "composables-basics",
+      "async-composables",
+      "ref-utilities"
+    ]
   },
   {
-    "id": "routing-state",
-    "title": "Routing & Pinia",
-    "blurb": "Client-side routing with Vue Router, route guards, and global state with Pinia.",
-    "order": 10
+    "id": "routing",
+    "title": "Routing with Vue Router",
+    "blurb": "Navigate between views with Vue Router 5, dynamic params, nested routes, guards, and lazy loading.",
+    "order": 13,
+    "track": "real-apps",
+    "lessons": [
+      "router-basics",
+      "dynamic-and-nested-routes",
+      "guards-and-lazy-routes"
+    ]
   },
   {
-    "id": "advanced-reactivity",
-    "title": "Reactivity in Depth & Built-in Components",
-    "blurb": "DOM refs, nextTick, shallow reactivity, Teleport modals, Suspense, and CSS transitions.",
-    "order": 11
+    "id": "pinia-state",
+    "title": "State management with Pinia",
+    "blurb": "Manage shared application state with Pinia 4 stores, getters, actions, and storeToRefs.",
+    "order": 14,
+    "track": "real-apps",
+    "lessons": [
+      "pinia-basics",
+      "pinia-stores-in-practice",
+      "project-cafe-storefront"
+    ]
   },
   {
-    "id": "tooling-typescript",
-    "title": "Tooling, TypeScript & Testing",
-    "blurb": "Async components, custom directives, plugins, TypeScript with vue-tsc, and Vitest testing.",
-    "order": 12
+    "id": "reactivity-internals",
+    "title": "Reactivity internals and performance",
+    "blurb": "Understand Proxy tracking, shallow reactivity, raw objects, and custom refs.",
+    "order": 15,
+    "track": "professional",
+    "lessons": [
+      "reactivity-proxy-internals",
+      "shallow-and-raw-reactivity",
+      "custom-ref-guide"
+    ]
+  },
+  {
+    "id": "builtin-components",
+    "title": "Built-in components",
+    "blurb": "Render overlays with Teleport, cache components with KeepAlive, lazy-load async components, and use Suspense.",
+    "order": 16,
+    "track": "professional",
+    "lessons": [
+      "teleport-guide",
+      "keep-alive-and-async",
+      "suspense-guide"
+    ]
+  },
+  {
+    "id": "transitions",
+    "title": "Transitions and animations",
+    "blurb": "Animate elements and lists cleanly with Transition, TransitionGroup, and CSS transition classes.",
+    "order": 17,
+    "track": "professional",
+    "lessons": [
+      "transition-guide",
+      "transition-modes-and-groups"
+    ]
+  },
+  {
+    "id": "extensibility-and-performance",
+    "title": "Custom directives, plugins and render tuning",
+    "blurb": "Extend templates with custom directives, package plugins, and optimize expensive subtrees.",
+    "order": 18,
+    "track": "professional",
+    "lessons": [
+      "custom-directives-guide",
+      "vue-plugins-guide",
+      "render-optimizations"
+    ]
+  },
+  {
+    "id": "typescript-vue",
+    "title": "TypeScript with Vue",
+    "blurb": "Type SFC props, emits, and template refs, write generic components, and type-check with vue-tsc.",
+    "order": 19,
+    "track": "professional",
+    "lessons": [
+      "typescript-sfc-guide",
+      "generic-components-and-vue-tsc"
+    ]
+  },
+  {
+    "id": "testing-and-production",
+    "title": "Testing, debugging and production builds",
+    "blurb": "Test components, stores, and routes with Vitest, debug reactivity and template bugs, and ship Vite builds.",
+    "order": 20,
+    "track": "professional",
+    "lessons": [
+      "vitest-component-testing",
+      "testing-stores-and-router",
+      "debugging-vue-reactivity",
+      "vite-production-builds",
+      "project-cafe-release"
+    ]
   }
 ]

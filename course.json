@@ -2,8 +2,55 @@
   "$schema": "https://raw.githubusercontent.com/learn-with-will/course-shell/main/course.schema.json",
   "id": "vue",
   "name": "Vue Learn",
-  "subject": "Vue 3",
-  "description": "Learn Vue 3 in five-minute bites: short lessons, quizzes and progress tracking.",
+  "subject": "Vue",
+  "format": "guided",
+  "tracks": [
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "blurb": "From Vite setup to a working Corner Café menu page with reactive state, forms, and components.",
+      "level": "beginner"
+    },
+    {
+      "id": "real-apps",
+      "title": "Building real apps",
+      "blurb": "Custom events, slots, dependency injection, composables, template refs, Vue Router 5, and Pinia 4.",
+      "level": "intermediate"
+    },
+    {
+      "id": "professional",
+      "title": "Professional Vue",
+      "blurb": "Proxy reactivity internals, built-ins, transitions, custom directives, TypeScript, testing, and debugging.",
+      "level": "advanced"
+    }
+  ],
+  "kinds": [
+    {
+      "id": "concept",
+      "label": "Concept",
+      "hint": "What something is and why it exists",
+      "tone": "violet"
+    },
+    {
+      "id": "task",
+      "label": "How-to",
+      "hint": "Steps to get one job done",
+      "tone": "emerald"
+    },
+    {
+      "id": "build",
+      "label": "Project",
+      "hint": "Put a chapter together in a small project",
+      "tone": "orange"
+    },
+    {
+      "id": "troubleshoot",
+      "label": "Fix it",
+      "hint": "A symptom, its cause and the fix",
+      "tone": "blue"
+    }
+  ],
+  "description": "Learn Vue 3 step by step: clear lessons in a sensible order, quizzes and progress tracking.",
   "brand": {
     "color": "#1f8a60",
     "scale": {
@@ -19,28 +66,46 @@
       "900": "#154836",
       "950": "#04271b"
     },
-    "gradient": ["#1f8a60", "#42b883", "#35495e"],
-    "gradientDark": ["#42b883", "#6fd8a6", "#a6e8c6"]
+    "gradient": [
+      "#1f8a60",
+      "#42b883",
+      "#35495e"
+    ],
+    "gradientDark": [
+      "#42b883",
+      "#6fd8a6",
+      "#a6e8c6"
+    ]
   },
   "home": {
-    "badge": "Updated for Vue 3.5 & Composition API",
-    "headline": ["Learn Vue one ", "five‑minute bite", " at a time."],
-    "searchExamples": ["ref", "v-model", "pinia"],
+    "badge": "Rebuilt for Vue 3.5: a clear path for beginners",
+    "searchExamples": [
+      "ref",
+      "defineModel",
+      "pinia"
+    ],
     "featuredLesson": "what-is-vue",
     "featuredCode": {
       "lang": "html",
-      "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue';\nconst count = ref(0);\n</script>\n\n<template>\n  <button @click=\"count++\">Count: {{ count }}</button>\n</template>"
+      "code": "<script setup lang=\"ts\">\nimport { computed, ref } from 'vue'\nconst qty = ref(2)\nconst total = computed(() => (qty.value * 4.5).toFixed(2))\n</script>\n<template>\n  <button @click=\"qty++\">Latte × {{ qty }} — ${{ total }}</button>\n</template>"
     },
     "quizPreview": {
-      "topic": "Foundations & Templates",
+      "topic": "Vue and your setup",
       "prompt": "What does it mean that Vue is a progressive framework?",
       "options": [
-        "It only works with modern build tools",
-        "You can adopt it incrementally from a script tag to a full SPA",
-        "It only renders on a backend server"
+        "It only works inside a Node.js backend server",
+        "You can adopt it incrementally from a script tag to a full single-page app",
+        "It requires compiling every page on a build server before any script runs"
       ],
       "selected": 1
     }
   },
-  "codeLanguages": ["typescript", "javascript", "html", "css", "bash", "json"]
+  "codeLanguages": [
+    "typescript",
+    "javascript",
+    "html",
+    "css",
+    "bash",
+    "json"
+  ]
 }
