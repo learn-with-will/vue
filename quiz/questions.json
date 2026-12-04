@@ -8,11 +8,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Writing manual document.querySelector calls after every click"
+        "text": "Describing what the screen should show for your state and letting Vue update the DOM"
       },
       {
         "id": "b",
-        "text": "Describing what the screen should show for your state and letting Vue update the DOM"
+        "text": "Writing manual document.querySelector calls after every click"
       },
       {
         "id": "c",
@@ -23,7 +23,7 @@
         "text": "Replacing CSS stylesheets with inline JavaScript objects"
       }
     ],
-    "answer": "b",
+    "answer": "a",
     "explanation": "With declarative rendering, your template describes the UI from state and Vue updates only the affected DOM nodes when state changes."
   },
   {
@@ -35,11 +35,11 @@
     "options": [
       {
         "id": "a",
-        "text": "You can adopt it incrementally from a plain script tag up to a full single-page app"
+        "text": "It only runs inside progressive web apps with service workers"
       },
       {
         "id": "b",
-        "text": "It only runs inside progressive web apps with service workers"
+        "text": "You can adopt it incrementally from a plain script tag up to a full single-page app"
       },
       {
         "id": "c",
@@ -50,7 +50,7 @@
         "text": "It removes JavaScript completely in production builds"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "Vue scales smoothly from enhancing one HTML section via a script tag to powering a full Vite, Router, and Pinia application."
   },
   {
@@ -189,17 +189,17 @@
       },
       {
         "id": "c",
-        "text": "A :deep() selector lets a scoped rule target child component elements"
+        "text": "Adding scoped prevents TypeScript from checking the template"
       },
       {
         "id": "d",
-        "text": "Adding scoped prevents TypeScript from checking the template"
+        "text": "A :deep() selector lets a scoped rule target child component elements"
       }
     ],
     "answer": [
       "a",
       "b",
-      "c"
+      "d"
     ],
     "explanation": "Scoped CSS rewrites selectors with a unique data-v-* attribute to prevent leaks, and :deep() intentionally crosses into child markup."
   },
@@ -212,11 +212,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Vite deletes body selectors during production builds"
+        "text": "Vue appends a component data-v-* attribute selector that the outer body element lacks"
       },
       {
         "id": "b",
-        "text": "Vue appends a component data-v-* attribute selector that the outer body element lacks"
+        "text": "Vite deletes body selectors during production builds"
       },
       {
         "id": "c",
@@ -227,7 +227,7 @@
         "text": "Scoped styles only apply to button elements"
       }
     ],
-    "answer": "b",
+    "answer": "a",
     "explanation": "Scoped styles rewrite selectors with [data-v-...], which does not match elements outside the component template such as body."
   },
   {
@@ -239,11 +239,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Any single JavaScript expression that evaluates to a value"
+        "text": "Variable declarations such as const price = 4"
       },
       {
         "id": "b",
-        "text": "Variable declarations such as const price = 4"
+        "text": "Any single JavaScript expression that evaluates to a value"
       },
       {
         "id": "c",
@@ -254,7 +254,7 @@
         "text": "CSS rules and media queries"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "Mustache interpolation accepts a single JavaScript expression, such as a variable, method call, or ternary expression."
   },
   {
@@ -335,7 +335,7 @@
       },
       {
         "id": "b",
-        "text": "<button>"
+        "text": "<button disabled=\"null\">"
       },
       {
         "id": "c",
@@ -343,10 +343,10 @@
       },
       {
         "id": "d",
-        "text": "<button disabled=\"null\">"
+        "text": "<button>"
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "explanation": "When a bound attribute evaluates to false, null, or undefined, Vue omits the attribute from the rendered element."
   },
   {
@@ -358,7 +358,7 @@
     "options": [
       {
         "id": "a",
-        "text": "v-bind:all=\"attrs\""
+        "text": "v-bind=\"attrs\""
       },
       {
         "id": "b",
@@ -370,10 +370,10 @@
       },
       {
         "id": "d",
-        "text": "v-bind=\"attrs\""
+        "text": "v-bind:all=\"attrs\""
       }
     ],
-    "answer": "d",
+    "answer": "a",
     "explanation": "Passing an object to v-bind without an attribute argument applies all properties of that object as attributes."
   },
   {
@@ -389,7 +389,7 @@
       },
       {
         "id": "b",
-        "text": "Keys in a :class object toggle on when their value is truthy"
+        "text": "Adding :class removes any static class attribute on the same element"
       },
       {
         "id": "c",
@@ -397,13 +397,13 @@
       },
       {
         "id": "d",
-        "text": "Adding :class removes any static class attribute on the same element"
+        "text": "Keys in a :class object toggle on when their value is truthy"
       }
     ],
     "answer": [
       "a",
-      "b",
-      "c"
+      "c",
+      "d"
     ],
     "explanation": "Vue merges static class and dynamic :class, toggles object keys by truthiness, and requires standard JS quotes around hyphenated keys."
   },
@@ -474,7 +474,7 @@
       },
       {
         "id": "b",
-        "text": "cups.value++"
+        "text": "ref(cups + 1)"
       },
       {
         "id": "c",
@@ -482,10 +482,10 @@
       },
       {
         "id": "d",
-        "text": "ref(cups + 1)"
+        "text": "cups.value++"
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "explanation": "Inside script setup, a ref is a container object whose current value lives on .value, so you write cups.value++."
   },
   {
@@ -497,7 +497,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Templates turn all numbers into plain strings"
+        "text": "Vue automatically unwraps top-level refs inside templates"
       },
       {
         "id": "b",
@@ -505,14 +505,14 @@
       },
       {
         "id": "c",
-        "text": "Vue automatically unwraps top-level refs inside templates"
+        "text": "Templates turn all numbers into plain strings"
       },
       {
         "id": "d",
         "text": "TypeScript removes .value before compilation"
       }
     ],
-    "answer": "c",
+    "answer": "a",
     "explanation": "Vue automatically unwraps top-level ref bindings exposed from script setup when evaluating template expressions."
   },
   {
@@ -551,7 +551,7 @@
     "options": [
       {
         "id": "a",
-        "text": "It works on objects, arrays, Maps, and Sets"
+        "text": "It accepts primitive numbers such as reactive(0)"
       },
       {
         "id": "b",
@@ -563,13 +563,13 @@
       },
       {
         "id": "d",
-        "text": "It accepts primitive numbers such as reactive(0)"
+        "text": "It works on objects, arrays, Maps, and Sets"
       }
     ],
     "answer": [
-      "a",
       "b",
-      "c"
+      "c",
+      "d"
     ],
     "explanation": "reactive() wraps objects and collections in a Proxy, cannot wrap primitives, and loses tracking if properties are destructured."
   },
@@ -582,7 +582,7 @@
     "options": [
       {
         "id": "a",
-        "text": "ref() works for any type and lets you replace the whole value safely via .value"
+        "text": "reactive() cannot track nested object properties"
       },
       {
         "id": "b",
@@ -590,14 +590,14 @@
       },
       {
         "id": "c",
-        "text": "reactive() cannot track nested object properties"
+        "text": "ref() works for any type and lets you replace the whole value safely via .value"
       },
       {
         "id": "d",
         "text": "ref() disables JavaScript Proxy usage completely"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "ref() supports both primitives and objects and preserves reactivity even when replacing the entire object via .value."
   },
   {
@@ -764,7 +764,7 @@
       },
       {
         "id": "b",
-        "text": "Use v-if on a template wrapper element"
+        "text": "Repeat v-else on all three paragraphs"
       },
       {
         "id": "c",
@@ -772,10 +772,10 @@
       },
       {
         "id": "d",
-        "text": "Repeat v-else on all three paragraphs"
+        "text": "Use v-if on a template wrapper element"
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "explanation": "Using v-if on <template> renders its child elements directly without creating an extra wrapper tag in the DOM."
   },
   {
@@ -818,7 +818,7 @@
     "options": [
       {
         "id": "a",
-        "text": "v-for deletes all v-if directives during build"
+        "text": "v-if has higher priority than v-for, so the loop variable is not in scope yet"
       },
       {
         "id": "b",
@@ -830,10 +830,10 @@
       },
       {
         "id": "d",
-        "text": "v-if has higher priority than v-for, so the loop variable is not in scope yet"
+        "text": "v-for deletes all v-if directives during build"
       }
     ],
-    "answer": "d",
+    "answer": "a",
     "explanation": "In Vue 3, v-if evaluates before v-for on the same element, so the loop alias (such as drink) is undefined."
   },
   {
@@ -857,11 +857,11 @@
     "options": [
       {
         "id": "a",
-        "text": ":key=\"drink.id\""
+        "text": ":key=\"index\""
       },
       {
         "id": "b",
-        "text": ":key=\"index\""
+        "text": ":key=\"drink.id\""
       },
       {
         "id": "c",
@@ -872,7 +872,7 @@
         "text": "Omitting :key completely"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "A stable primitive ID like drink.id stays tied to the same item even when the array is sorted or filtered."
   },
   {
@@ -888,18 +888,18 @@
       },
       {
         "id": "b",
-        "text": "Derive a filtered visibleMenu array with computed() and loop over visibleMenu"
+        "text": "Mutate the original menu array directly inside the template"
       },
       {
         "id": "c",
-        "text": "Mutate the original menu array directly inside the template"
+        "text": "Derive a filtered visibleMenu array with computed() and loop over visibleMenu"
       },
       {
         "id": "d",
         "text": "Use v-html to build the ul string"
       }
     ],
-    "answer": "b",
+    "answer": "c",
     "explanation": "Filtering inside computed() keeps v-if off the v-for element and caches the filtered list automatically."
   },
   {
@@ -919,14 +919,14 @@
       },
       {
         "id": "c",
-        "text": "Numbers 1 through 5"
+        "text": "A single element with text 5"
       },
       {
         "id": "d",
-        "text": "A single element with text 5"
+        "text": "Numbers 1 through 5"
       }
     ],
-    "answer": "c",
+    "answer": "d",
     "explanation": "Iterating over an integer n in 5 counts from 1 up to 5 inclusive."
   },
   {
@@ -964,11 +964,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Runs saveOrder at most once"
+        "text": "Calls event.preventDefault() so the form submit does not reload the page"
       },
       {
         "id": "b",
-        "text": "Calls event.preventDefault() so the form submit does not reload the page"
+        "text": "Runs saveOrder at most once"
       },
       {
         "id": "c",
@@ -979,7 +979,7 @@
         "text": "Prevents TypeScript from checking saveOrder"
       }
     ],
-    "answer": "b",
+    "answer": "a",
     "explanation": "The .prevent modifier calls event.preventDefault() automatically before running your event handler."
   },
   {
@@ -995,18 +995,18 @@
       },
       {
         "id": "b",
-        "text": "@click=\"addDrink('Latte', event)\""
+        "text": "@click=\"addDrink('Latte', $event)\""
       },
       {
         "id": "c",
-        "text": "@click=\"addDrink('Latte', $event)\""
+        "text": "@click=\"addDrink('Latte', event)\""
       },
       {
         "id": "d",
         "text": "@click=\"addDrink('Latte')\" without extra arguments"
       }
     ],
-    "answer": "c",
+    "answer": "b",
     "explanation": "Inside inline template event expressions, the special $event variable passes the native DOM event object."
   },
   {
@@ -1044,7 +1044,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Modifiers are applied left to right, so .self.prevent only prevents default on self clicks"
+        "text": ".prevent.self only works on input tags"
       },
       {
         "id": "b",
@@ -1052,14 +1052,14 @@
       },
       {
         "id": "c",
-        "text": ".prevent.self only works on input tags"
+        "text": "Modifiers are applied left to right, so .self.prevent only prevents default on self clicks"
       },
       {
         "id": "d",
         "text": ".self.prevent removes the click listener after one click"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "Modifier chaining order matters: .prevent.self blocks default on all child clicks too, whereas .self.prevent checks target first."
   },
   {
@@ -1109,7 +1109,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Vue overrides size.value with the selected HTML attribute"
+        "text": "Vue ignores the HTML selected attribute and uses size.value as the source of truth"
       },
       {
         "id": "b",
@@ -1117,14 +1117,14 @@
       },
       {
         "id": "c",
-        "text": "Vue ignores the HTML selected attribute and uses size.value as the source of truth"
+        "text": "Vue overrides size.value with the selected HTML attribute"
       },
       {
         "id": "d",
         "text": "The select element becomes read-only"
       }
     ],
-    "answer": "c",
+    "answer": "a",
     "explanation": "v-model ignores initial HTML value, checked, and selected attributes and always reads the reactive ref."
   },
   {
@@ -1144,17 +1144,17 @@
       },
       {
         "id": "c",
-        "text": ".trim removes leading and trailing whitespace"
+        "text": ".number works on input type=\"file\" elements"
       },
       {
         "id": "d",
-        "text": ".number works on input type=\"file\" elements"
+        "text": ".trim removes leading and trailing whitespace"
       }
     ],
     "answer": [
       "a",
       "b",
-      "c"
+      "d"
     ],
     "explanation": ".lazy, .number, and .trim modify text/number syncing, while file inputs are read-only and cannot use v-model."
   },
@@ -1171,7 +1171,7 @@
       },
       {
         "id": "b",
-        "text": "0"
+        "text": "The original string \"abc\""
       },
       {
         "id": "c",
@@ -1179,10 +1179,10 @@
       },
       {
         "id": "d",
-        "text": "The original string \"abc\""
+        "text": "0"
       }
     ],
-    "answer": "d",
+    "answer": "b",
     "explanation": "If parseFloat returns NaN, Vue leaves the original string intact instead of overwriting it with NaN."
   },
   {
@@ -1198,18 +1198,18 @@
       },
       {
         "id": "b",
-        "text": "After the component template has been rendered and inserted into the DOM"
+        "text": "Only when the user clicks a button"
       },
       {
         "id": "c",
-        "text": "Only when the user clicks a button"
+        "text": "After the component template has been rendered and inserted into the DOM"
       },
       {
         "id": "d",
         "text": "After the component is removed from the page"
       }
     ],
-    "answer": "b",
+    "answer": "c",
     "explanation": "onMounted runs once the component DOM nodes have been created and inserted into the document."
   },
   {
@@ -1229,14 +1229,14 @@
       },
       {
         "id": "c",
-        "text": "To stop orphan intervals from running and leaking memory after the component is destroyed"
+        "text": "Because Vue pauses all browser timers automatically on unmount"
       },
       {
         "id": "d",
-        "text": "Because Vue pauses all browser timers automatically on unmount"
+        "text": "To stop orphan intervals from running and leaking memory after the component is destroyed"
       }
     ],
-    "answer": "c",
+    "answer": "d",
     "explanation": "Cleaning up intervals and global listeners inside onUnmounted prevents background leaks when v-if removes the component."
   },
   {
@@ -1279,7 +1279,7 @@
       },
       {
         "id": "b",
-        "text": "watch(\"filter.size\", cb)"
+        "text": "watch(() => filter.size, cb)"
       },
       {
         "id": "c",
@@ -1287,10 +1287,10 @@
       },
       {
         "id": "d",
-        "text": "watch(() => filter.size, cb)"
+        "text": "watch(\"filter.size\", cb)"
       }
     ],
-    "answer": "d",
+    "answer": "b",
     "explanation": "Passing a getter function () => filter.size lets watch() track just that property instead of receiving a plain string."
   },
   {
@@ -1306,7 +1306,7 @@
       },
       {
         "id": "b",
-        "text": "once: true stops the watcher after its first triggered change"
+        "text": "watch() runs immediately by default without any options"
       },
       {
         "id": "c",
@@ -1314,13 +1314,13 @@
       },
       {
         "id": "d",
-        "text": "watch() runs immediately by default without any options"
+        "text": "once: true stops the watcher after its first triggered change"
       }
     ],
     "answer": [
       "a",
-      "b",
-      "c"
+      "c",
+      "d"
     ],
     "explanation": "watch() is lazy by default; immediate, deep, and once customize initial execution, nested tracking, and single-fire behavior."
   },
@@ -1333,7 +1333,7 @@
     "options": [
       {
         "id": "a",
-        "text": "When deriving a cached display value purely from other reactive state"
+        "text": "When saving the cart to localStorage"
       },
       {
         "id": "b",
@@ -1341,14 +1341,14 @@
       },
       {
         "id": "c",
-        "text": "When saving the cart to localStorage"
+        "text": "When deriving a cached display value purely from other reactive state"
       },
       {
         "id": "d",
         "text": "When starting an AbortController request"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "Use computed() for pure derived values and watch() for asynchronous or external side effects."
   },
   {
@@ -1375,7 +1375,7 @@
       },
       {
         "id": "b",
-        "text": "flush: \"post\""
+        "text": "flush: \"dom\""
       },
       {
         "id": "c",
@@ -1383,10 +1383,10 @@
       },
       {
         "id": "d",
-        "text": "flush: \"dom\""
+        "text": "flush: \"post\""
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "explanation": "Default watchers use flush: \"pre\" before DOM updates; flush: \"post\" runs after Vue patches the DOM."
   },
   {
@@ -1398,7 +1398,7 @@
     "options": [
       {
         "id": "a",
-        "text": "watchEffect() forbids async callbacks completely"
+        "text": "Vue only collects dependencies read synchronously before the first await"
       },
       {
         "id": "b",
@@ -1406,14 +1406,14 @@
       },
       {
         "id": "c",
-        "text": "Vue only collects dependencies read synchronously before the first await"
+        "text": "watchEffect() forbids async callbacks completely"
       },
       {
         "id": "d",
         "text": "Callbacks after await automatically become computed properties"
       }
     ],
-    "answer": "c",
+    "answer": "a",
     "explanation": "Automatic dependency tracking pauses at the first await, so read required reactive values synchronously beforehand."
   },
   {
@@ -1452,7 +1452,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Import the .vue file at the top of script setup; no components option is needed"
+        "text": "Call defineComponent() around the template"
       },
       {
         "id": "b",
@@ -1460,14 +1460,14 @@
       },
       {
         "id": "c",
-        "text": "Call defineComponent() around the template"
+        "text": "Import the .vue file at the top of script setup; no components option is needed"
       },
       {
         "id": "d",
         "text": "Register it inside index.html"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "Any component imported at the top level of script setup is automatically usable in that SFC template."
   },
   {
@@ -1487,14 +1487,14 @@
       },
       {
         "id": "c",
-        "text": ":price=\"3\""
+        "text": "prop-price=\"3\""
       },
       {
         "id": "d",
-        "text": "prop-price=\"3\""
+        "text": ":price=\"3\""
       }
     ],
-    "answer": "c",
+    "answer": "d",
     "explanation": "Even literal numbers and booleans need v-bind (:) so Vue evaluates them as JavaScript rather than strings."
   },
   {
@@ -1517,7 +1517,7 @@
     "options": [
       {
         "id": "a",
-        "text": "watch(price, cb)"
+        "text": "watch(() => price, cb)"
       },
       {
         "id": "b",
@@ -1529,10 +1529,10 @@
       },
       {
         "id": "d",
-        "text": "watch(() => price, cb)"
+        "text": "watch(price, cb)"
       }
     ],
-    "answer": "d",
+    "answer": "a",
     "explanation": "Because destructured props compile to props.price, wrap the prop in a getter function () => price when passing it to watch()."
   },
   {
@@ -1544,11 +1544,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Vue enforces one-way data flow so state changes stay predictable and owned by the parent"
+        "text": "Mutating a prop deletes all scoped styles on the parent"
       },
       {
         "id": "b",
-        "text": "Mutating a prop deletes all scoped styles on the parent"
+        "text": "Vue enforces one-way data flow so state changes stay predictable and owned by the parent"
       },
       {
         "id": "c",
@@ -1559,7 +1559,7 @@
         "text": "Templates cannot render prop values after mount"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "One-way data flow keeps parent state as the single source of truth; children request updates via events or models."
   },
   {
@@ -1571,7 +1571,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Undeclared attributes like class and @click attach to a single root element by default"
+        "text": "Multi-root components pick the first root element automatically without $attrs"
       },
       {
         "id": "b",
@@ -1583,13 +1583,13 @@
       },
       {
         "id": "d",
-        "text": "Multi-root components pick the first root element automatically without $attrs"
+        "text": "Undeclared attributes like class and @click attach to a single root element by default"
       }
     ],
     "answer": [
-      "a",
       "b",
-      "c"
+      "c",
+      "d"
     ],
     "explanation": "Single-root components inherit attrs automatically unless inheritAttrs: false is set; multi-root templates must bind $attrs explicitly."
   },
@@ -1606,18 +1606,18 @@
       },
       {
         "id": "b",
-        "text": "Fallthrough attributes attach to both the outer root element and the inner button"
+        "text": "The inner button ignores all attributes"
       },
       {
         "id": "c",
-        "text": "The inner button ignores all attributes"
+        "text": "Fallthrough attributes attach to both the outer root element and the inner button"
       },
       {
         "id": "d",
         "text": "The parent props become writable"
       }
     ],
-    "answer": "b",
+    "answer": "c",
     "explanation": "Without inheritAttrs: false, Vue still applies fallthrough attributes to the root element in addition to your explicit v-bind=\"$attrs\"."
   },
   {
@@ -1637,14 +1637,14 @@
       },
       {
         "id": "c",
-        "text": "Because defineOptions({ inheritAttrs: false }) and v-bind=\"$attrs\" forward @click only to the button"
+        "text": "Because props cannot pass click handlers"
       },
       {
         "id": "d",
-        "text": "Because props cannot pass click handlers"
+        "text": "Because defineOptions({ inheritAttrs: false }) and v-bind=\"$attrs\" forward @click only to the button"
       }
     ],
-    "answer": "c",
+    "answer": "d",
     "explanation": "Disabling root attribute inheritance and binding $attrs onto the button ensures only clicking Add to cart triggers @click."
   },
   {
@@ -1713,18 +1713,18 @@
       },
       {
         "id": "b",
-        "text": "Inside main.ts before app.mount()"
+        "text": "Inside the component template expressions"
       },
       {
         "id": "c",
-        "text": "Inside the component template expressions"
+        "text": "Inside main.ts before app.mount()"
       },
       {
         "id": "d",
         "text": "Inside Pinia store actions"
       }
     ],
-    "answer": "c",
+    "answer": "b",
     "explanation": "$emit is exposed inside template expressions; inside script setup you call the emit function returned by defineEmits()."
   },
   {
@@ -1744,14 +1744,14 @@
       },
       {
         "id": "c",
-        "text": "Only when emitted from a button tag"
+        "text": "No, component events only notify the direct parent component"
       },
       {
         "id": "d",
-        "text": "No, component events only notify the direct parent component"
+        "text": "Only when emitted from a button tag"
       }
     ],
-    "answer": "d",
+    "answer": "c",
     "explanation": "Unlike native DOM events, declared Vue component events never bubble up to grandparent components."
   },
   {
@@ -1805,7 +1805,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Use defineModel(\"note\") in the child and v-model:note=\"note\" in the parent"
+        "text": "Rename the file to ModelNote.vue"
       },
       {
         "id": "b",
@@ -1817,10 +1817,10 @@
       },
       {
         "id": "d",
-        "text": "Rename the file to ModelNote.vue"
+        "text": "Use defineModel(\"note\") in the child and v-model:note=\"note\" in the parent"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "Passing a model name string to defineModel(\"note\") binds cleanly to v-model:note on the parent."
   },
   {
@@ -1832,11 +1832,11 @@
     "options": [
       {
         "id": "a",
-        "text": "A global reactive store inside Pinia"
+        "text": "A modelValue prop paired with an update:modelValue event"
       },
       {
         "id": "b",
-        "text": "A modelValue prop paired with an update:modelValue event"
+        "text": "A global reactive store inside Pinia"
       },
       {
         "id": "c",
@@ -1847,7 +1847,7 @@
         "text": "A fallthrough attribute in $attrs"
       }
     ],
-    "answer": "b",
+    "answer": "a",
     "explanation": "defineModel() keeps one-way data flow intact by compiling into the standard prop and update event pair."
   },
   {
@@ -1863,18 +1863,18 @@
       },
       {
         "id": "b",
-        "text": "Pass .capitalize to defineProps"
+        "text": "Destructure [model, modifiers] from defineModel() and supply a set option"
       },
       {
         "id": "c",
-        "text": "Destructure [model, modifiers] from defineModel() and supply a set option"
+        "text": "Pass .capitalize to defineProps"
       },
       {
         "id": "d",
         "text": "Modifiers are only supported on native HTML inputs"
       }
     ],
-    "answer": "c",
+    "answer": "b",
     "explanation": "defineModel() returns a tuple [model, modifiers] and supports get/set transform functions."
   },
   {
@@ -1916,18 +1916,18 @@
       },
       {
         "id": "b",
-        "text": "Only when the parent does not provide content for that slot"
+        "text": "Only when an error occurs inside script setup"
       },
       {
         "id": "c",
-        "text": "Only when an error occurs inside script setup"
+        "text": "Only when the parent does not provide content for that slot"
       },
       {
         "id": "d",
         "text": "Only in production Vite builds"
       }
     ],
-    "answer": "b",
+    "answer": "c",
     "explanation": "Slot fallback content appears only when the parent omits that slot."
   },
   {
@@ -1959,14 +1959,14 @@
       },
       {
         "id": "c",
-        "text": "The parent component scope where <CafeCard> is written"
+        "text": "Only global window properties"
       },
       {
         "id": "d",
-        "text": "Only global window properties"
+        "text": "The parent component scope where <CafeCard> is written"
       }
     ],
-    "answer": "c",
+    "answer": "d",
     "explanation": "Parent slot templates compile in the parent component scope, not the child component scope."
   },
   {
@@ -2009,7 +2009,7 @@
       },
       {
         "id": "b",
-        "text": "To isolate CSS rules inside a child component"
+        "text": "To let the parent format markup using loop or state values owned by the child"
       },
       {
         "id": "c",
@@ -2017,10 +2017,10 @@
       },
       {
         "id": "d",
-        "text": "To let the parent format markup using loop or state values owned by the child"
+        "text": "To isolate CSS rules inside a child component"
       }
     ],
-    "answer": "d",
+    "answer": "b",
     "explanation": "Scoped slots pass child data onto <slot :drink=\"drink\"> so the parent template can render custom markup for each item."
   },
   {
@@ -2036,18 +2036,18 @@
       },
       {
         "id": "b",
-        "text": "drink and index only (name is reserved to identify the slot)"
+        "text": "name only"
       },
       {
         "id": "c",
-        "text": "name only"
+        "text": "drink and index only (name is reserved to identify the slot)"
       },
       {
         "id": "d",
         "text": "All props of the child component automatically"
       }
     ],
-    "answer": "b",
+    "answer": "c",
     "explanation": "Vue reserves name to select the named slot outlet and passes all other bound attributes as slot props."
   },
   {
@@ -2067,17 +2067,17 @@
       },
       {
         "id": "c",
-        "text": "It documents expected named and default slots on the component"
+        "text": "It renders slot fallback content automatically at runtime"
       },
       {
         "id": "d",
-        "text": "It renders slot fallback content automatically at runtime"
+        "text": "It documents expected named and default slots on the component"
       }
     ],
     "answer": [
       "a",
       "b",
-      "c"
+      "d"
     ],
     "explanation": "defineSlots() is a type-only compiler macro for documenting and type-checking slots without emitting runtime fallback UI."
   },
@@ -2090,7 +2090,7 @@
     "options": [
       {
         "id": "a",
-        "text": "When the component only uses a default slot and no named <template> slots are inside it"
+        "text": "Never; v-slot is only valid on template tags"
       },
       {
         "id": "b",
@@ -2102,10 +2102,10 @@
       },
       {
         "id": "d",
-        "text": "Never; v-slot is only valid on template tags"
+        "text": "When the component only uses a default slot and no named <template> slots are inside it"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "Component-level v-slot shorthand works cleanly for single default slots, but named slots require explicit <template> tags."
   },
   {
@@ -2143,11 +2143,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Replacing CSS scoped attributes across pages"
+        "text": "Avoiding prop drilling through intermediate components that do not use the data"
       },
       {
         "id": "b",
-        "text": "Avoiding prop drilling through intermediate components that do not use the data"
+        "text": "Replacing CSS scoped attributes across pages"
       },
       {
         "id": "c",
@@ -2158,7 +2158,7 @@
         "text": "Persisting form state into IndexedDB"
       }
     ],
-    "answer": "b",
+    "answer": "a",
     "explanation": "provide() and inject() send data straight from an ancestor to any descendant without forwarding props through middle layers."
   },
   {
@@ -2174,18 +2174,18 @@
       },
       {
         "id": "b",
-        "text": "Call app.provide(key, value) after app.mount()"
+        "text": "Call app.provide(key, value) before app.mount()"
       },
       {
         "id": "c",
-        "text": "Call app.provide(key, value) before app.mount()"
+        "text": "Call app.provide(key, value) after app.mount()"
       },
       {
         "id": "d",
         "text": "Export a global let variable from App.vue"
       }
     ],
-    "answer": "c",
+    "answer": "b",
     "explanation": "app.provide() registers app-level dependencies and must run before app.mount(\"#app\")."
   },
   {
@@ -2205,14 +2205,14 @@
       },
       {
         "id": "c",
-        "text": "Only when using Options API"
+        "text": "No, inject() only looks upward through ancestor components and app.provide"
       },
       {
         "id": "d",
-        "text": "No, inject() only looks upward through ancestor components and app.provide"
+        "text": "Only when using Options API"
       }
     ],
-    "answer": "d",
+    "answer": "c",
     "explanation": "Dependency injection flows downward from ancestors (and app.provide) to descendants only."
   },
   {
@@ -2238,7 +2238,7 @@
     "options": [
       {
         "id": "a",
-        "text": "It avoids key collisions across plugins and infers exact TypeScript types in inject()"
+        "text": "Symbols automatically persist values to localStorage"
       },
       {
         "id": "b",
@@ -2250,10 +2250,10 @@
       },
       {
         "id": "d",
-        "text": "Symbols automatically persist values to localStorage"
+        "text": "It avoids key collisions across plugins and infers exact TypeScript types in inject()"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "Unique Symbol keys prevent name collisions while InjectionKey<T> preserves TypeScript types across provide and inject."
   },
   {
@@ -2265,11 +2265,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Descendants become doubly reactive"
+        "text": "Descendants receive a plain static snapshot and will not update when currency changes"
       },
       {
         "id": "b",
-        "text": "Descendants receive a plain static snapshot and will not update when currency changes"
+        "text": "Descendants become doubly reactive"
       },
       {
         "id": "c",
@@ -2280,7 +2280,7 @@
         "text": "TypeScript automatically converts it back to a Ref"
       }
     ],
-    "answer": "b",
+    "answer": "a",
     "explanation": "Passing .value unwraps the ref into a plain primitive; pass the ref (or readonly(ref)) itself to keep reactivity."
   },
   {
@@ -2296,7 +2296,7 @@
       },
       {
         "id": "b",
-        "text": "Provide an explicit updater function alongside the readonly ref"
+        "text": "Call inject() asynchronously after an await fetch()"
       },
       {
         "id": "c",
@@ -2304,13 +2304,13 @@
       },
       {
         "id": "d",
-        "text": "Call inject() asynchronously after an await fetch()"
+        "text": "Provide an explicit updater function alongside the readonly ref"
       }
     ],
     "answer": [
       "a",
-      "b",
-      "c"
+      "c",
+      "d"
     ],
     "explanation": "Using readonly(), updater callbacks, and typed InjectionKey symbols enforces clean ownership; inject() must run synchronously in setup."
   },
@@ -2327,18 +2327,18 @@
       },
       {
         "id": "b",
-        "text": "Ref<CurrencyContext>"
+        "text": "CurrencyContext | undefined"
       },
       {
         "id": "c",
-        "text": "CurrencyContext | undefined"
+        "text": "Ref<CurrencyContext>"
       },
       {
         "id": "d",
         "text": "never"
       }
     ],
-    "answer": "c",
+    "answer": "b",
     "explanation": "Without a fallback argument, TypeScript includes undefined in the return type because no ancestor is guaranteed to provide it."
   },
   {
@@ -2386,18 +2386,18 @@
       },
       {
         "id": "b",
-        "text": "It lets you choose any script variable name independently of the template ref string"
+        "text": "It populates the DOM element synchronously before mount"
       },
       {
         "id": "c",
-        "text": "It populates the DOM element synchronously before mount"
+        "text": "It lets you choose any script variable name independently of the template ref string"
       },
       {
         "id": "d",
         "text": "It disables null checking in TypeScript"
       }
     ],
-    "answer": "b",
+    "answer": "c",
     "explanation": "useTemplateRef() maps a template ref key string to any variable name you choose in script setup."
   },
   {
@@ -2417,14 +2417,14 @@
       },
       {
         "id": "c",
-        "text": "null, because the template DOM elements have not mounted yet"
+        "text": "A Promise resolving on click"
       },
       {
         "id": "d",
-        "text": "A Promise resolving on click"
+        "text": "null, because the template DOM elements have not mounted yet"
       }
     ],
-    "answer": "c",
+    "answer": "d",
     "explanation": "Template refs remain null until Vue renders and mounts the template DOM nodes before onMounted()."
   },
   {
@@ -2447,7 +2447,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Only the first button element"
+        "text": "An array of rendered button elements (whose order is not guaranteed to match source order)"
       },
       {
         "id": "b",
@@ -2459,10 +2459,10 @@
       },
       {
         "id": "d",
-        "text": "An array of rendered button elements (whose order is not guaranteed to match source order)"
+        "text": "Only the first button element"
       }
     ],
-    "answer": "d",
+    "answer": "a",
     "explanation": "Using ref inside v-for populates an array of elements; use a function :ref if you need deterministic keyed ordering."
   },
   {
@@ -2474,11 +2474,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Components using script setup are private by default unless they opt in with defineExpose()"
+        "text": "Child components never accept ref attributes"
       },
       {
         "id": "b",
-        "text": "Child components never accept ref attributes"
+        "text": "Components using script setup are private by default unless they opt in with defineExpose()"
       },
       {
         "id": "c",
@@ -2489,7 +2489,7 @@
         "text": "Component refs only work with Options API"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "script setup encapsulates internal bindings; list intentionally public methods inside defineExpose({ ... })."
   },
   {
@@ -2505,18 +2505,18 @@
       },
       {
         "id": "b",
-        "text": "Right after mutating reactive state when you need to measure or focus the updated DOM"
+        "text": "Inside every v-for expression"
       },
       {
         "id": "c",
-        "text": "Inside every v-for expression"
+        "text": "Right after mutating reactive state when you need to measure or focus the updated DOM"
       },
       {
         "id": "d",
         "text": "Instead of importing ref()"
       }
     ],
-    "answer": "b",
+    "answer": "c",
     "explanation": "Vue batches DOM patches asynchronously; await nextTick() waits until those DOM updates have landed."
   },
   {
@@ -2528,7 +2528,7 @@
     "options": [
       {
         "id": "a",
-        "text": "defineExpose is a compile-time macro and does not need to be imported"
+        "text": "nextTick() is required before reading updated reactive state inside script setup"
       },
       {
         "id": "b",
@@ -2540,13 +2540,13 @@
       },
       {
         "id": "d",
-        "text": "nextTick() is required before reading updated reactive state inside script setup"
+        "text": "defineExpose is a compile-time macro and does not need to be imported"
       }
     ],
     "answer": [
-      "a",
       "b",
-      "c"
+      "c",
+      "d"
     ],
     "explanation": "defineExpose is an unimported macro, nextTick() returns a Promise for DOM flush, and exposed refs unwrap on the component proxy; JS state itself updates immediately."
   },
@@ -2621,7 +2621,7 @@
       },
       {
         "id": "b",
-        "text": "Each component gets its own independent y ref created inside useWindowScroll"
+        "text": "Vue throws a duplicate composable error"
       },
       {
         "id": "c",
@@ -2629,10 +2629,10 @@
       },
       {
         "id": "d",
-        "text": "Vue throws a duplicate composable error"
+        "text": "Each component gets its own independent y ref created inside useWindowScroll"
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "explanation": "Calling ref() inside the composable body gives every calling component its own fresh reactive state."
   },
   {
@@ -2644,11 +2644,11 @@
     "options": [
       {
         "id": "a",
-        "text": "reactive() cannot hold numbers"
+        "text": "Returning a plain object lets callers destructure const { x, y } without losing reactivity"
       },
       {
         "id": "b",
-        "text": "Returning a plain object lets callers destructure const { x, y } without losing reactivity"
+        "text": "reactive() cannot hold numbers"
       },
       {
         "id": "c",
@@ -2659,7 +2659,7 @@
         "text": "Plain objects automatically persist to localStorage"
       }
     ],
-    "answer": "b",
+    "answer": "a",
     "explanation": "Destructuring a reactive() object breaks reactivity for primitives, whereas destructuring an object of refs preserves each Ref."
   },
   {
@@ -2767,7 +2767,7 @@
     "options": [
       {
         "id": "a",
-        "text": "const { cups } = toRefs(order)"
+        "text": "const { cups } = order"
       },
       {
         "id": "b",
@@ -2779,10 +2779,10 @@
       },
       {
         "id": "d",
-        "text": "const { cups } = order"
+        "text": "const { cups } = toRefs(order)"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "toRefs(order) creates a linked Ref for every top-level property so destructured variables stay connected to order."
   },
   {
@@ -2820,7 +2820,7 @@
     "options": [
       {
         "id": "a",
-        "text": "unref(x) invokes getter functions while toValue(x) does not"
+        "text": "toValue(x) invokes getter functions () => ... in addition to unwrapping refs, whereas unref(x) does not"
       },
       {
         "id": "b",
@@ -2832,10 +2832,10 @@
       },
       {
         "id": "d",
-        "text": "toValue(x) invokes getter functions () => ... in addition to unwrapping refs, whereas unref(x) does not"
+        "text": "unref(x) invokes getter functions while toValue(x) does not"
       }
     ],
-    "answer": "d",
+    "answer": "a",
     "explanation": "toValue(x) normalizes plain values, refs, and getter functions; unref(x) only unwraps refs and leaves functions untouched."
   },
   {
@@ -2874,7 +2874,7 @@
     "options": [
       {
         "id": "a",
-        "text": "A fallback rule that serves index.html for unknown route paths"
+        "text": "Server-side PHP execution"
       },
       {
         "id": "b",
@@ -2882,14 +2882,14 @@
       },
       {
         "id": "c",
-        "text": "Server-side PHP execution"
+        "text": "A fallback rule that serves index.html for unknown route paths"
       },
       {
         "id": "d",
         "text": "Storing every route inside localStorage"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "Clean paths like /menu hit the server directly on refresh, so the server must serve index.html as a fallback."
   },
   {
@@ -2909,14 +2909,14 @@
       },
       {
         "id": "c",
-        "text": "useRoute() gives the current reactive route location, while useRouter() gives the router instance for push/replace"
+        "text": "useRouter() only works in Options API"
       },
       {
         "id": "d",
-        "text": "useRouter() only works in Options API"
+        "text": "useRoute() gives the current reactive route location, while useRouter() gives the router instance for push/replace"
       }
     ],
-    "answer": "c",
+    "answer": "d",
     "explanation": "useRoute() exposes params, query, and meta for the active route; useRouter() exposes push(), replace(), and go()."
   },
   {
@@ -2928,7 +2928,7 @@
     "options": [
       {
         "id": "a",
-        "text": "onMounted() never runs on dynamic routes"
+        "text": "Vue Router reuses the mounted DrinkDetailView instance, so you must watch route.params.id"
       },
       {
         "id": "b",
@@ -2940,10 +2940,10 @@
       },
       {
         "id": "d",
-        "text": "Vue Router reuses the mounted DrinkDetailView instance, so you must watch route.params.id"
+        "text": "onMounted() never runs on dynamic routes"
       }
     ],
-    "answer": "d",
+    "answer": "a",
     "explanation": "Reusing the same route component avoids re-mounting; watch () => route.params.id to react to parameter changes."
   },
   {
@@ -2966,11 +2966,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Return a route location object such as { name: \"login\" }"
+        "text": "Throw an Error inside the guard"
       },
       {
         "id": "b",
-        "text": "Throw an Error inside the guard"
+        "text": "Return a route location object such as { name: \"login\" }"
       },
       {
         "id": "c",
@@ -2981,7 +2981,7 @@
         "text": "Mutate to.path directly without returning"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "Returning a route location redirects cleanly, returning false cancels, and returning undefined allows the navigation."
   },
   {
@@ -3001,17 +3001,17 @@
       },
       {
         "id": "c",
-        "text": "You do not need to wrap route components in defineAsyncComponent()"
+        "text": "Route code splitting breaks RouterLink navigation"
       },
       {
         "id": "d",
-        "text": "Route code splitting breaks RouterLink navigation"
+        "text": "You do not need to wrap route components in defineAsyncComponent()"
       }
     ],
     "answer": [
       "a",
       "b",
-      "c"
+      "d"
     ],
     "explanation": "Vue Router supports dynamic import() functions natively on route component definitions to split bundles per route."
   },
@@ -3028,18 +3028,18 @@
       },
       {
         "id": "b",
-        "text": "onBeforeRouteLeave"
+        "text": "defineEmits"
       },
       {
         "id": "c",
-        "text": "defineEmits"
+        "text": "onBeforeRouteLeave"
       },
       {
         "id": "d",
         "text": "createWebHashHistory"
       }
     ],
-    "answer": "b",
+    "answer": "c",
     "explanation": "onBeforeRouteLeave runs right before leaving the current route component and can return false to cancel."
   },
   {
@@ -3081,7 +3081,7 @@
       },
       {
         "id": "b",
-        "text": "State, getters, and actions"
+        "text": "Props, emits, and fallthrough attributes"
       },
       {
         "id": "c",
@@ -3089,10 +3089,10 @@
       },
       {
         "id": "d",
-        "text": "Props, emits, and fallthrough attributes"
+        "text": "State, getters, and actions"
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "explanation": "In a setup store function, ref() declares state, computed() defines getters, and functions serve as actions."
   },
   {
@@ -3104,11 +3104,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Vuex could not store arrays"
+        "text": "Pinia drops mutation boilerplate, offers flat modular stores, and gives automatic TypeScript inference"
       },
       {
         "id": "b",
-        "text": "Pinia drops mutation boilerplate, offers flat modular stores, and gives automatic TypeScript inference"
+        "text": "Vuex could not store arrays"
       },
       {
         "id": "c",
@@ -3119,7 +3119,7 @@
         "text": "Vuex only worked with Vite 8"
       }
     ],
-    "answer": "b",
+    "answer": "a",
     "explanation": "Pinia eliminates separate mutations, supports setup syntax, and infers TypeScript types naturally without wrappers."
   },
   {
@@ -3135,18 +3135,18 @@
       },
       {
         "id": "b",
-        "text": "TypeScript deletes the store"
+        "text": "It stays private and cannot be tracked or inspected by Pinia DevTools"
       },
       {
         "id": "c",
-        "text": "It stays private and cannot be tracked or inspected by Pinia DevTools"
+        "text": "TypeScript deletes the store"
       },
       {
         "id": "d",
         "text": "It automatically mounts into index.html"
       }
     ],
-    "answer": "c",
+    "answer": "b",
     "explanation": "Always return every state ref from a setup store so components, DevTools, and SSR hydration can track it."
   },
   {
@@ -3173,18 +3173,18 @@
       },
       {
         "id": "b",
-        "text": "const { itemCount } = storeToRefs(cartStore); const { addDrink } = cartStore"
+        "text": "const { itemCount, addDrink } = cartStore"
       },
       {
         "id": "c",
-        "text": "const { itemCount, addDrink } = cartStore"
+        "text": "const { itemCount } = storeToRefs(cartStore); const { addDrink } = cartStore"
       },
       {
         "id": "d",
         "text": "const { itemCount } = toValue(cartStore)"
       }
     ],
-    "answer": "b",
+    "answer": "c",
     "explanation": "State and getters come from storeToRefs(cartStore), while actions are plain functions destructured directly from cartStore."
   },
   {
@@ -3196,7 +3196,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Define your own clear or $reset action inside the setup store"
+        "text": "Pass reset: true to createPinia()"
       },
       {
         "id": "b",
@@ -3208,10 +3208,10 @@
       },
       {
         "id": "d",
-        "text": "Pass reset: true to createPinia()"
+        "text": "Define your own clear or $reset action inside the setup store"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "Only Option Stores provide built-in $reset(); Setup Stores implement an explicit reset function."
   },
   {
@@ -3227,7 +3227,7 @@
       },
       {
         "id": "b",
-        "text": "store.$patch() batches multiple state changes into a single update"
+        "text": "Pinia requires separate synchronous mutations like Vuex"
       },
       {
         "id": "c",
@@ -3235,13 +3235,13 @@
       },
       {
         "id": "d",
-        "text": "Pinia requires separate synchronous mutations like Vuex"
+        "text": "store.$patch() batches multiple state changes into a single update"
       }
     ],
     "answer": [
       "a",
-      "b",
-      "c"
+      "c",
+      "d"
     ],
     "explanation": "Pinia actions support async/await directly, $patch groups updates, and storeToRefs ignores actions."
   },
@@ -3254,7 +3254,7 @@
     "options": [
       {
         "id": "a",
-        "text": "MenuView passes props upward through RouterView"
+        "text": "Both MenuView and App.vue share the same Pinia cart store via storeToRefs"
       },
       {
         "id": "b",
@@ -3262,14 +3262,14 @@
       },
       {
         "id": "c",
-        "text": "Both MenuView and App.vue share the same Pinia cart store via storeToRefs"
+        "text": "MenuView passes props upward through RouterView"
       },
       {
         "id": "d",
         "text": "RouterLink stores the cart inside the URL hash"
       }
     ],
-    "answer": "c",
+    "answer": "a",
     "explanation": "Pinia shares one reactive cart store instance across the persistent navbar and every route view."
   },
   {
@@ -3285,7 +3285,7 @@
       },
       {
         "id": "b",
-        "text": "cartStore.$reset()"
+        "text": "router.push({ name: \"menu\" })"
       },
       {
         "id": "c",
@@ -3293,10 +3293,10 @@
       },
       {
         "id": "d",
-        "text": "router.push({ name: \"menu\" })"
+        "text": "cartStore.$reset()"
       }
     ],
-    "answer": "d",
+    "answer": "b",
     "explanation": "useRouter().push({ name: \"menu\" }) navigates programmatically back to the menu route without reloading the app."
   },
   {
@@ -3340,7 +3340,7 @@
     "options": [
       {
         "id": "a",
-        "text": "By wrapping the object in a JavaScript Proxy with get and set traps"
+        "text": "By serializing the object to JSON on every click"
       },
       {
         "id": "b",
@@ -3348,14 +3348,14 @@
       },
       {
         "id": "c",
-        "text": "By serializing the object to JSON on every click"
+        "text": "By wrapping the object in a JavaScript Proxy with get and set traps"
       },
       {
         "id": "d",
         "text": "By comparing HTML strings in localStorage"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "Vue 3 uses ES6 Proxy traps: get calls track() to subscribe active effects, and set calls trigger() on changes."
   },
   {
@@ -3375,14 +3375,14 @@
       },
       {
         "id": "c",
-        "text": "proxy !== raw, and mutating raw directly bypasses Vue reactivity tracking"
+        "text": "raw is deleted from memory by Vite"
       },
       {
         "id": "d",
-        "text": "raw is deleted from memory by Vite"
+        "text": "proxy !== raw, and mutating raw directly bypasses Vue reactivity tracking"
       }
     ],
-    "answer": "c",
+    "answer": "d",
     "explanation": "reactive(raw) returns a separate Proxy instance; mutations must go through the Proxy so set traps run."
   },
   {
@@ -3394,11 +3394,11 @@
     "options": [
       {
         "id": "a",
-        "text": "A deprecated Vue 2 migration flag"
+        "text": "An upcoming opt-in compilation mode that skips the Virtual DOM for direct DOM operations"
       },
       {
         "id": "b",
-        "text": "An upcoming opt-in compilation mode that skips the Virtual DOM for direct DOM operations"
+        "text": "A deprecated Vue 2 migration flag"
       },
       {
         "id": "c",
@@ -3409,7 +3409,7 @@
         "text": "A required default for all Vue 3.5 components"
       }
     ],
-    "answer": "b",
+    "answer": "a",
     "explanation": "Vapor Mode is an opt-in compilation strategy introduced in Vue 3.6 RC; standard Virtual DOM remains the stable baseline."
   },
   {
@@ -3425,18 +3425,18 @@
       },
       {
         "id": "b",
-        "text": "When rows.value[0].price = 5 runs"
+        "text": "Only when rows.value itself is reassigned (or triggerRef(rows) is called)"
       },
       {
         "id": "c",
-        "text": "Only when rows.value itself is reassigned (or triggerRef(rows) is called)"
+        "text": "When rows.value[0].price = 5 runs"
       },
       {
         "id": "d",
         "text": "Never; shallowRef is read-only"
       }
     ],
-    "answer": "c",
+    "answer": "b",
     "explanation": "shallowRef skips deep Proxy wrapping and only notifies subscribers when .value is replaced or triggerRef() is called."
   },
   {
@@ -3493,14 +3493,14 @@
       },
       {
         "id": "c",
-        "text": "set() becomes synchronous"
+        "text": "Vue never records subscribers for the custom ref, so trigger() updates nothing"
       },
       {
         "id": "d",
-        "text": "Vue never records subscribers for the custom ref, so trigger() updates nothing"
+        "text": "set() becomes synchronous"
       }
     ],
-    "answer": "d",
+    "answer": "c",
     "explanation": "track() registers the active effect during get(); without it, trigger() has no dependent templates or watchers to re-run."
   },
   {
@@ -3512,7 +3512,7 @@
     "options": [
       {
         "id": "a",
-        "text": "A customRef() return value works directly with v-model and watch() like any Ref"
+        "text": "customRef() can only wrap boolean values"
       },
       {
         "id": "b",
@@ -3524,13 +3524,13 @@
       },
       {
         "id": "d",
-        "text": "customRef() can only wrap boolean values"
+        "text": "A customRef() return value works directly with v-model and watch() like any Ref"
       }
     ],
     "answer": [
-      "a",
       "b",
-      "c"
+      "c",
+      "d"
     ],
     "explanation": "customRef() returns a generic Ref<T> compatible with v-model and watch, letting you control track() and trigger() for any type."
   },
@@ -3543,7 +3543,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Mutating the raw object bypasses the Proxy set trap, leaving the DOM out of sync"
+        "text": "toRaw() converts the object into a string"
       },
       {
         "id": "b",
@@ -3555,10 +3555,10 @@
       },
       {
         "id": "d",
-        "text": "toRaw() converts the object into a string"
+        "text": "Mutating the raw object bypasses the Proxy set trap, leaving the DOM out of sync"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "Direct writes on the raw target skip Proxy traps, so Vue never schedules a component re-render."
   },
   {
@@ -3570,11 +3570,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Detaches props and events from the parent component"
+        "text": "Moves the rendered DOM nodes into body while keeping logical props, emits, and inject intact"
       },
       {
         "id": "b",
-        "text": "Moves the rendered DOM nodes into body while keeping logical props, emits, and inject intact"
+        "text": "Detaches props and events from the parent component"
       },
       {
         "id": "c",
@@ -3585,7 +3585,7 @@
         "text": "Caches the modal even when v-if is false"
       }
     ],
-    "answer": "b",
+    "answer": "a",
     "explanation": "Teleport relocates only the rendered DOM nodes so parent overflow clipping never breaks props, emits, or provide/inject."
   },
   {
@@ -3608,11 +3608,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Set :disabled=\"isMobile\""
+        "text": "Set to=\"\""
       },
       {
         "id": "b",
-        "text": "Set to=\"\""
+        "text": "Set :disabled=\"isMobile\""
       },
       {
         "id": "c",
@@ -3623,7 +3623,7 @@
         "text": "Wrap it in shallowRef"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "Passing :disabled=\"true\" keeps Teleport children mounted in place while preserving component state."
   },
   {
@@ -3666,7 +3666,7 @@
       },
       {
         "id": "b",
-        "text": "Component definition objects do not need deep reactive Proxy conversion, which wastes work and triggers a warning"
+        "text": "shallowRef() automatically persists tabs to URL history"
       },
       {
         "id": "c",
@@ -3674,10 +3674,10 @@
       },
       {
         "id": "d",
-        "text": "shallowRef() automatically persists tabs to URL history"
+        "text": "Component definition objects do not need deep reactive Proxy conversion, which wastes work and triggers a warning"
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "explanation": "Storing component objects in shallowRef avoids deep Proxy overhead on component definitions."
   },
   {
@@ -3720,7 +3720,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Deprecated and removed in Vue 3.5"
+        "text": "Experimental, meaning its API may still change before finalizing"
       },
       {
         "id": "b",
@@ -3732,10 +3732,10 @@
       },
       {
         "id": "d",
-        "text": "Experimental, meaning its API may still change before finalizing"
+        "text": "Deprecated and removed in Vue 3.5"
       }
     ],
-    "answer": "d",
+    "answer": "a",
     "explanation": "Vue documentation explicitly marks <Suspense> as experimental; standard apps often prefer { data, loading, error } composables."
   },
   {
@@ -3747,11 +3747,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Register onErrorCaptured() on a parent component (or use error refs)"
+        "text": "Pass an #error slot directly to <Suspense>"
       },
       {
         "id": "b",
-        "text": "Pass an #error slot directly to <Suspense>"
+        "text": "Register onErrorCaptured() on a parent component (or use error refs)"
       },
       {
         "id": "c",
@@ -3762,7 +3762,7 @@
         "text": "Set :disabled=\"true\" on <Suspense>"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "<Suspense> does not render errors by itself; capture child errors with onErrorCaptured() in the parent."
   },
   {
@@ -3800,7 +3800,7 @@
     "options": [
       {
         "id": "a",
-        "text": "When the child element mounts or unmounts via v-if, v-show, or dynamic components"
+        "text": "Only when the browser tab loses focus"
       },
       {
         "id": "b",
@@ -3808,14 +3808,14 @@
       },
       {
         "id": "c",
-        "text": "Only when the browser tab loses focus"
+        "text": "When the child element mounts or unmounts via v-if, v-show, or dynamic components"
       },
       {
         "id": "d",
         "text": "Only on static elements with no directives"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "<Transition> runs when its single child toggles via v-if, v-show, component :is, or RouterView."
   },
   {
@@ -3835,14 +3835,14 @@
       },
       {
         "id": "c",
-        "text": "slide-"
+        "text": "anim-"
       },
       {
         "id": "d",
-        "text": "anim-"
+        "text": "slide-"
       }
     ],
-    "answer": "c",
+    "answer": "d",
     "explanation": "Setting name=\"slide\" changes classes from v-enter-active / v-leave-to to slide-enter-active / slide-leave-to."
   },
   {
@@ -3891,7 +3891,7 @@
     "options": [
       {
         "id": "a",
-        "text": "To skip CSS classes completely"
+        "text": "So the departing element finishes leaving before the new element starts entering"
       },
       {
         "id": "b",
@@ -3903,10 +3903,10 @@
       },
       {
         "id": "d",
-        "text": "So the departing element finishes leaving before the new element starts entering"
+        "text": "To skip CSS classes completely"
       }
     ],
-    "answer": "d",
+    "answer": "a",
     "explanation": "mode=\"out-in\" prevents simultaneous overlapping animations and layout jumps between outgoing and incoming views."
   },
   {
@@ -3922,18 +3922,18 @@
       },
       {
         "id": "b",
-        "text": "A span element"
+        "text": "No wrapper element at all (fragment)"
       },
       {
         "id": "c",
-        "text": "No wrapper element at all (fragment)"
+        "text": "A span element"
       },
       {
         "id": "d",
         "text": "A ul element"
       }
     ],
-    "answer": "c",
+    "answer": "b",
     "explanation": "In Vue 3, TransitionGroup renders no wrapper element by default unless you specify tag=\"ul\" or another element."
   },
   {
@@ -3953,17 +3953,17 @@
       },
       {
         "id": "c",
-        "text": "Adding position: absolute to -leave-active lets neighbors slide smoothly during removal"
+        "text": "Using array index as :key guarantees smooth deletions"
       },
       {
         "id": "d",
-        "text": "Using array index as :key guarantees smooth deletions"
+        "text": "Adding position: absolute to -leave-active lets neighbors slide smoothly during removal"
       }
     ],
     "answer": [
       "a",
       "b",
-      "c"
+      "d"
     ],
     "explanation": "TransitionGroup requires unique item IDs (never array index), uses -move for reordering, and pairs nicely with position: absolute on -leave-active."
   },
@@ -3976,7 +3976,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Because without distinct keys Vue may patch the same p in place instead of running a transition"
+        "text": "Because Vite fails to compile v-if inside Transition without a key"
       },
       {
         "id": "b",
@@ -3984,14 +3984,14 @@
       },
       {
         "id": "c",
-        "text": "Because Vite fails to compile v-if inside Transition without a key"
+        "text": "Because without distinct keys Vue may patch the same p in place instead of running a transition"
       },
       {
         "id": "d",
         "text": "Because keys set transition duration in milliseconds"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "Different key values signal Vue to treat them as two separate DOM elements rather than patching one tag in place."
   },
   {
@@ -4007,7 +4007,7 @@
       },
       {
         "id": "b",
-        "text": "Transition animates one active element or component at a time; TransitionGroup animates multiple v-for items"
+        "text": "TransitionGroup cannot use CSS classes"
       },
       {
         "id": "c",
@@ -4015,10 +4015,10 @@
       },
       {
         "id": "d",
-        "text": "TransitionGroup cannot use CSS classes"
+        "text": "Transition animates one active element or component at a time; TransitionGroup animates multiple v-for items"
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "explanation": "Transition is for single-element swaps (supporting mode=\"out-in\"), whereas TransitionGroup animates keyed v-for lists."
   },
   {
@@ -4207,7 +4207,7 @@
       },
       {
         "id": "b",
-        "text": "v-memo=\"[]\" with an empty array behaves identically to v-once"
+        "text": "v-once should be added to every form input in an app"
       },
       {
         "id": "c",
@@ -4215,13 +4215,13 @@
       },
       {
         "id": "d",
-        "text": "v-once should be added to every form input in an app"
+        "text": "v-memo=\"[]\" with an empty array behaves identically to v-once"
       }
     ],
     "answer": [
       "a",
-      "b",
-      "c"
+      "c",
+      "d"
     ],
     "explanation": "v-once and v-memo=\"[]\" skip all subsequent updates; always include every reactive value read inside a v-memo block."
   },
@@ -4264,18 +4264,18 @@
       },
       {
         "id": "b",
-        "text": "lang=\"ts\""
+        "text": "ts=\"strict\""
       },
       {
         "id": "c",
-        "text": "ts=\"strict\""
+        "text": "lang=\"ts\""
       },
       {
         "id": "d",
         "text": "script=\"typescript\""
       }
     ],
-    "answer": "b",
+    "answer": "c",
     "explanation": "Adding lang=\"ts\" on <script setup> enables TypeScript in both the script block and template expressions."
   },
   {
@@ -4295,14 +4295,14 @@
       },
       {
         "id": "c",
-        "text": "ref<Drink | null>(null)"
+        "text": "shallowRef<Drink>()"
       },
       {
         "id": "d",
-        "text": "shallowRef<Drink>()"
+        "text": "ref<Drink | null>(null)"
       }
     ],
-    "answer": "c",
+    "answer": "d",
     "explanation": "Explicitly include null in the generic union ref<Drink | null>(null) so TypeScript allows the initial null value."
   },
   {
@@ -4341,7 +4341,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Type-based defineProps<Props>() with Vue 3.5 destructuring defaults"
+        "text": "Importing defineProps and defineEmits from vue"
       },
       {
         "id": "b",
@@ -4353,13 +4353,13 @@
       },
       {
         "id": "d",
-        "text": "Importing defineProps and defineEmits from vue"
+        "text": "Type-based defineProps<Props>() with Vue 3.5 destructuring defaults"
       }
     ],
     "answer": [
-      "a",
       "b",
-      "c"
+      "c",
+      "d"
     ],
     "explanation": "Type-based defineProps, tuple defineEmits, and typed useTemplateRef are standard; compiler macros are never imported."
   },
@@ -4480,5 +4480,268 @@
       }
     ],
     "explanation": "TypeScript integration in Vue 3.5 checks scripts, templates, slots, events, and refs end to end."
+  },
+  {
+    "id": "testing-and-production-01",
+    "topic": "testing-and-production",
+    "lesson": "vitest-component-testing",
+    "type": "single-choice",
+    "prompt": "Why must you await wrapper.find(\"button\").trigger(\"click\") in Vue Test Utils?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because Vue updates the DOM asynchronously, so awaiting waits for nextTick automatically"
+      },
+      {
+        "id": "b",
+        "text": "Because trigger() fetches templates over HTTP"
+      },
+      {
+        "id": "c",
+        "text": "Because Vitest only runs async tests"
+      },
+      {
+        "id": "d",
+        "text": "Because trigger() compiles TypeScript at runtime"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Awaiting trigger() and setValue() flushes Vue DOM updates before your expect() assertions inspect the wrapper."
+  },
+  {
+    "id": "testing-and-production-02",
+    "topic": "testing-and-production",
+    "lesson": "vitest-component-testing",
+    "type": "single-choice",
+    "prompt": "How do you inspect payloads emitted by emit(\"add\", \"Latte\", 1) in a Vitest component test?",
+    "options": [
+      {
+        "id": "a",
+        "text": "wrapper.props(\"add\")"
+      },
+      {
+        "id": "b",
+        "text": "wrapper.emitted(\"add\")"
+      },
+      {
+        "id": "c",
+        "text": "wrapper.events.add"
+      },
+      {
+        "id": "d",
+        "text": "wrapper.findAll(\"add\")"
+      }
+    ],
+    "answer": "b",
+    "explanation": "wrapper.emitted(\"add\") returns an array of argument arrays for every time the add event was emitted."
+  },
+  {
+    "id": "testing-and-production-03",
+    "topic": "testing-and-production",
+    "lesson": "testing-stores-and-router",
+    "type": "fill-blank",
+    "prompt": "In Vitest unit tests, call ____(createPinia()) inside beforeEach() so Pinia stores start fresh for every test.",
+    "answer": [
+      "setActivePinia"
+    ],
+    "explanation": "setActivePinia(createPinia()) creates an isolated active Pinia instance before each unit test."
+  },
+  {
+    "id": "testing-and-production-04",
+    "topic": "testing-and-production",
+    "lesson": "testing-stores-and-router",
+    "type": "single-choice",
+    "prompt": "Which history factory should you pass to createRouter() inside Vitest router tests?",
+    "options": [
+      {
+        "id": "a",
+        "text": "createWebHistory()"
+      },
+      {
+        "id": "b",
+        "text": "createWebHashHistory()"
+      },
+      {
+        "id": "c",
+        "text": "createMemoryHistory()"
+      },
+      {
+        "id": "d",
+        "text": "createBrowserHistory()"
+      }
+    ],
+    "answer": "c",
+    "explanation": "createMemoryHistory() keeps navigation history isolated in memory per test without mutating window.location."
+  },
+  {
+    "id": "testing-and-production-05",
+    "topic": "testing-and-production",
+    "lesson": "debugging-vue-reactivity",
+    "type": "single-choice",
+    "prompt": "A navbar badge stays stuck at Cart (0) even though Pinia DevTools shows items in the cart. What is the most likely cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vite minified the template variables"
+      },
+      {
+        "id": "b",
+        "text": "Pinia 4 only updates on route changes"
+      },
+      {
+        "id": "c",
+        "text": "The component forgot style scoped"
+      },
+      {
+        "id": "d",
+        "text": "The component used const { itemCount } = useCartStore() without storeToRefs()"
+      }
+    ],
+    "answer": "d",
+    "explanation": "Destructuring state or getters directly from a Pinia store breaks reactivity unless wrapped in storeToRefs()."
+  },
+  {
+    "id": "testing-and-production-06",
+    "topic": "testing-and-production",
+    "lesson": "debugging-vue-reactivity",
+    "type": "single-choice",
+    "prompt": "How does an ErrorBoundary component stop an error captured by onErrorCaptured() from bubbling higher?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Return false from the onErrorCaptured callback"
+      },
+      {
+        "id": "b",
+        "text": "Throw a second Error"
+      },
+      {
+        "id": "c",
+        "text": "Wrap the slot in v-once"
+      },
+      {
+        "id": "d",
+        "text": "Call event.stopPropagation()"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Returning false inside onErrorCaptured() handles the error locally and prevents further propagation up the tree."
+  },
+  {
+    "id": "testing-and-production-07",
+    "topic": "testing-and-production",
+    "lesson": "vite-production-builds",
+    "type": "single-choice",
+    "prompt": "Why must you NEVER put private API secrets in a .env variable starting with VITE_?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because VITE_ variables are deleted during vite build"
+      },
+      {
+        "id": "b",
+        "text": "Because Vite embeds every VITE_ variable directly as plain text in the client JavaScript bundle"
+      },
+      {
+        "id": "c",
+        "text": "Because TypeScript turns VITE_ keys into numbers"
+      },
+      {
+        "id": "d",
+        "text": "Because vite preview blocks VITE_ variables"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Any VITE_-prefixed env variable is statically replaced into public browser JS files; keep secrets on your backend server."
+  },
+  {
+    "id": "testing-and-production-08",
+    "topic": "testing-and-production",
+    "lesson": "vite-production-builds",
+    "type": "multiple-choice",
+    "prompt": "Which statements about Vite 8 production builds are true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Run vue-tsc --noEmit before vite build so TypeScript template errors fail the build"
+      },
+      {
+        "id": "b",
+        "text": "Use npx vite preview to test the compiled dist folder over HTTP locally"
+      },
+      {
+        "id": "c",
+        "text": "Set base in vite.config.ts when hosting an app under a URL sub-path like /cafe/"
+      },
+      {
+        "id": "d",
+        "text": "Vite strips non-VITE_ env vars unless process.env.SECRET is used in templates"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Combine vue-tsc --noEmit with vite build, preview over HTTP with vite preview, and configure base for sub-path deploys."
+  },
+  {
+    "id": "testing-and-production-09",
+    "topic": "testing-and-production",
+    "lesson": "project-cafe-release",
+    "type": "ordering",
+    "prompt": "Put the steps of a reliable Vue 3.5 release verification pipeline in order.",
+    "items": [
+      {
+        "id": "s1",
+        "text": "Run vue-tsc --noEmit to verify .ts and .vue template types"
+      },
+      {
+        "id": "s2",
+        "text": "Run vitest run to verify components, Pinia stores, and Router guards"
+      },
+      {
+        "id": "s3",
+        "text": "Run vite build to compile minified, hashed production assets into dist"
+      },
+      {
+        "id": "s4",
+        "text": "Run vite preview to inspect the compiled dist bundle over HTTP"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "Type-check first, run the Vitest suite, build dist/, and smoke-test the built bundle with vite preview."
+  },
+  {
+    "id": "testing-and-production-10",
+    "topic": "testing-and-production",
+    "lesson": "project-cafe-release",
+    "type": "single-choice",
+    "prompt": "In the Corner Café tested release check, which combination lets a single test verify GenericSelect, Pinia cart state, and Vue Router?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Using createWebHistory() without await router.isReady()"
+      },
+      {
+        "id": "b",
+        "text": "Running vite preview inside Vitest"
+      },
+      {
+        "id": "c",
+        "text": "Mounting with global.plugins: [pinia, router] using createPinia() and createMemoryHistory()"
+      },
+      {
+        "id": "d",
+        "text": "Replacing defineProps with globalProperties"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Passing fresh createPinia() and createMemoryHistory() router plugins into mount() lets Vitest verify the full stack cleanly."
   }
 ]

@@ -1,44 +1,43 @@
 # Vue Learn
 
-The content of the Vue course at <https://learn-with-will.github.io/vue/>: 119 short lessons ("bites") in 12 topics, each teaching one idea in 3–5 minutes, plus a bank of 152 quiz questions. It covers Vue 3 with TypeScript and the Composition API (`<script setup>`): foundations, reactivity primitives, template directives, events and forms, lifecycle hooks, component architecture, `v-model` and two-way binding, slots and dependency injection, composables, Vue Router and Pinia state management, advanced reactivity and built-in components (`<Teleport>`, `<Suspense>`, `<Transition>`), and tooling with Vite, Vitest, and Vue Test Utils.
+The content of the Vue course at <https://learn-with-will.github.io/vue/>: **57 guided lessons**
+across **3 tracks** and **20 chapters**, plus a balanced bank of quiz questions and a glossary.
+Every code snippet, type check, and test is verified on **Vue 3.5**, **Vue Router 5**, **Pinia 4**,
+**Vite 8**, `vue-tsc`, and **Vitest 5**.
 
-This repository holds **content only**. The site itself (lesson reader, quizzes, progress, optional sign-in) is the shared [course shell](https://github.com/learn-with-will/course-shell), which every course uses.
+## Course path
+
+- **Track 1 — Foundations** (Chapters 1–7, 22 lessons): Vite setup & SFCs, templates & bindings, `ref`/`reactive`/`computed`, `v-if`/`v-show`/`v-for`, events & `v-model`, lifecycle hooks & `watch`/`watchEffect`/`onWatcherCleanup`, typed props with Vue 3.5 destructuring & `$attrs`, plus 3 Corner Café projects.
+- **Track 2 — Building real apps** (Chapters 8–14, 17 lessons): Typed emits & `defineModel`, named & scoped slots, `provide`/`inject` with `InjectionKey`, `useTemplateRef`/`useId`/`defineExpose`/`nextTick`, composables & `toValue`/`toRefs`, Vue Router 5 guards & lazy routes, and Pinia 4 stores & `storeToRefs`, plus the Corner Café Storefront capstone.
+- **Track 3 — Professional Vue** (Chapters 15–20, 18 lessons): Proxy reactivity internals, `shallowRef`/`toRaw`/`markRaw`/`customRef`, `<Teleport defer>`/`<KeepAlive>`/`<Suspense>`, `<Transition>` & `<TransitionGroup>`, custom directives/plugins/`v-once`/`v-memo`, TypeScript SFCs & generic components with `vue-tsc`, Vitest 5 component/store/router testing, reactivity troubleshooting, Vite 8 production builds, and the Corner Café Tested Release capstone.
+
+This repository holds **content only**. The site itself (lesson reader, quizzes, progress,
+optional sign-in) is the shared [course shell](https://github.com/learn-with-will/course-shell).
 
 ```text
-course.json              name, brand colours, home page copy, code languages
-content/topics.json      the 12 topics
-content/lessons/*.md     one bite per file
-content/legacy.json      old long-lesson URLs → the bites that replaced them
-quiz/questions.json      the question bank
-prompts/                 the authoring contract and study pathway the lessons came from
+course.json              name, brand colours, tracks, kinds, home copy, code languages
+content/topics.json      the 20 chapters in learning order
+content/lessons/*.md     one guided lesson per file (57 lessons)
+content/glossary.json    plain-English definitions mapped to first-use lessons
+content/legacy.json      old URL redirects → guided lessons
+quiz/questions.json      balanced question bank (all 5 question types)
+revamp/                  diagnosis, outline, and revamp plan
+prompts/                 guided authoring contract & Vue 3.5+ checklist
 ```
 
 ## Working on the course
 
-Clone the shell next to this folder, then run its commands with this folder as the argument:
+Clone `course-shell` next to this folder, then run its commands (Node 22.18+ required):
 
 ```bash
-git clone https://github.com/learn-with-will/course-shell.git ../course-shell
+git clone --depth 1 https://github.com/learn-with-will/course-shell.git ../course-shell
 cd ../course-shell
 npm ci
-npm run dev -- ../vue                 # live preview at http://localhost:4200
-npm run validate -- ../vue --strict   # the check the deploy runs
+npm run dev -- ../vue                    # live preview at http://localhost:4200
+npm run validate -- ../vue --strict      # the release gate run by CI
 ```
-
-Node 22.18 or later is required.
-
-## Adding a lesson
-
-1. Create `content/lessons/<slug>.md` with front-matter (`slug`, `title`, `topic`, `kind`, `summary`, `tags`, `related`) and the standard sections.
-2. Add questions for it to `quiz/questions.json` with `"topic"` and `"lesson"`.
-3. Run `npm run validate -- ../vue --strict` from the shell folder.
-
-The rules (length limits, which visual fits which kind of information, the diagram syntax) are in the shell's [CONTENT_GUIDE.md](https://github.com/learn-with-will/course-shell/blob/main/CONTENT_GUIDE.md).
-
-## Accuracy
-
-Facts come from the official Vue 3 documentation (<https://vuejs.org>) and follow the authoring contract in `prompts/lesson-authoring-prompt.md`: an accurate bite with less content beats a fuller one with a single falsehood.
 
 ## Deployment
 
-Pushing to `main` runs `.github/workflows/deploy.yml`, which calls the shell's reusable workflow: it validates this course in strict mode, builds it with the latest shell and publishes it to GitHub Pages. To pick up a shell change without a content change, run the workflow by hand from the Actions tab.
+Pushing to `main` runs `.github/workflows/deploy.yml`, which calls `course-shell`'s reusable
+workflow to validate in strict mode, build, and deploy to GitHub Pages.

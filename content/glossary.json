@@ -248,9 +248,9 @@
     "definedIn": "guards-and-lazy-routes"
   },
   {
-    "term": "store",
+    "term": "Pinia store",
     "aliases": [
-      "stores"
+      "Pinia stores"
     ],
     "definition": "A centralized reactive container created with Pinia defineStore() that holds shared state, getters, and actions.",
     "definedIn": "pinia-basics"
@@ -278,9 +278,9 @@
     "definedIn": "custom-directives-guide"
   },
   {
-    "term": "plugin",
+    "term": "Vue plugin",
     "aliases": [
-      "plugins"
+      "Vue plugins"
     ],
     "definition": "An object with an install(app, options) method registered via app.use() to extend a Vue application instance.",
     "definedIn": "vue-plugins-guide"
@@ -292,5 +292,13 @@
     ],
     "definition": "A Vue SFC declaring type parameters on script setup with generic=\"T\" so TypeScript infers T from parent props.",
     "definedIn": "generic-components-and-vue-tsc"
+  },
+  {
+    "term": "test wrapper",
+    "aliases": [
+      "test wrappers"
+    ],
+    "definition": "The VueWrapper object returned by Vue Test Utils mount() to query DOM nodes, trigger events, and inspect emitted payloads.",
+    "definedIn": "vitest-component-testing"
   }
 ]
